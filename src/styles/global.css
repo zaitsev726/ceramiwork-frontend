@@ -1,0 +1,40 @@
+:root {
+  --primary-green: #89A51E;
+  --light-green: #dae3c0;
+  --dark-green: #6c8017;
+  --light-grey: #f5f5f5;
+  --medium-grey: #e0e0e0;
+  --dark-grey: #444444;
+  --border-radius: 20px;
+}
+
+/** {*/
+/*  margin: 0;*/
+/*  padding: 0;*/
+/*  box-sizing: border-box;*/
+/*  font-family: 'Segoe UI', Arial, sans-serif;*/
+/*}*/
+
+body {
+  background-color: var(--light-grey);
+  color: var(--dark-grey);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  outline: none;
+  background: none;
+  font-family: inherit;
+} 

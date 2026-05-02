@@ -1,0 +1,263 @@
+.header {
+  border-radius: 0px 0px 20px 20px;
+  background-color: $white;
+  box-shadow: 0px 4px 6px 0px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 11;
+
+  &__wrapper {
+    margin: 12px auto 22px;
+    width: 96%;
+    max-width: 1840px;
+
+    @media screen and (max-width: 1280px) {
+      margin: 12px 32px 22px;
+      width: auto;
+    }
+
+    @media screen and (max-width: 744px) {
+      margin: 18px 16px 22px;
+    }
+  }
+
+  &__top {
+    border-bottom: 1px solid $gray;
+
+    @media screen and (max-width: 744px) {
+      border-bottom: none;
+    }
+  }
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 7px;
+
+  @media screen and (max-width: 744px) {
+    padding-bottom: 0;
+  }
+}
+
+.header-top-list {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+
+  &__link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Regular';
+    font-weight: 400;
+    text-decoration: none;
+    color: $text;
+    font-size: 13px;
+    line-height: 13px;
+
+    &--city {
+      display: none;
+    }
+
+    @media screen and (max-width: 744px) {
+      display: none;
+    }
+  }
+}
+
+.header-top-bar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+
+  @media screen and (max-width: 744px) {
+    display: none;
+  }
+}
+
+.header-top-bar-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  &__link {
+    display: block;
+    width: 28px;
+    height: 28px;
+  }
+
+  &__item {
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+  }
+}
+
+.header-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 28px;
+
+  @media screen and (max-width: 744px) {
+    padding-top: 0;
+  }
+
+  &__logo {
+    display: block;
+    width: 350px;
+    height: auto;
+    cursor: pointer;
+
+    @media screen and (max-width: 1280px) {
+      width: 350px;
+    }
+
+    @media screen and (max-width: 744px) {
+      width: 350px;
+    }
+
+    @media screen and (max-width: 480px) {
+      width: 350px;
+    }
+  }
+}
+
+.header-bottom-logo {
+  &__icon {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.header-bottom-menu {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+
+  @media screen and (max-width: 1280px) {
+    gap: 24px;
+  }
+
+  @media screen and (max-width: 744px) {
+    display: none;
+  }
+
+  &__item {
+    @media screen and (max-width: 975px) {
+      display: none;
+    }
+
+    &--disable {
+      cursor: default;
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+    }
+  }
+
+  &--mobile {
+    display: none;
+
+    @media screen and (max-width: 744px) {
+      display: flex;
+      gap: 16px;
+    }
+
+    @media screen and (max-width: 500px) {
+      gap: 5px;
+    }
+  }
+}
+
+.header-bottom-menu-item {
+  &__link {
+    font-family: 'Medium';
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 16px;
+    text-decoration: none;
+    color: $text;
+    cursor: pointer;
+  }
+
+  &__text {
+    font-family: 'Medium';
+    font-weight: 500;
+    color: $gray;
+  }
+
+  &__soon {
+    font-family: 'Regular';
+    font-weight: 400;
+    font-size: 10px;
+    line-height: 10px;
+    padding: 4px;
+    background-color: $main;
+    color: $white;
+    border-radius: 5px;
+  }
+}
+
+.header-bottom-menu-buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  &__cart {
+    display: block;
+    position: relative;
+    width: 30px;
+    height: 30px;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 128px;
+    height: 42px;
+    border-radius: 100px;
+    color: $white;
+    background-color: $main;
+    text-decoration: none;
+    font-family: 'Medium';
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 14px;
+
+    @media screen and (max-width: 744px) {
+      font-size: 12px;
+      line-height: 12px;
+      width: 83px;
+      height: 32px;
+    }
+  }
+}
+
+.header-bottom-menu-buttons-cart {
+  &__count {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    right: 0;
+    width: 16px;
+    height: 16px;
+    font-size: 10px;
+    background-color: $main;
+    border-radius: 50%;
+    color: $white;
+    z-index: 2;
+  }
+
+  &__img {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: 0;
+    z-index: 1;
+  }
+}

@@ -1,0 +1,700 @@
+.warehouses-orders {
+  padding: 40px;
+
+  @media screen and (max-width: 744px) {
+    padding: 20px 16px;
+  }
+
+  &__wrapper {
+    max-width: 1840px;
+    margin: 0 auto; 
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 40px;
+
+    @media screen and (max-width: 1280px) {
+      margin-bottom: 32px;
+    }
+
+    @media screen and (max-width: 743px) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    @media screen and (max-width: 500px) {
+      margin-bottom: 24px;
+    }
+  }
+
+  &__functions {
+    margin: 40px 0;
+
+    @media screen and (max-width: 1280px) {
+      margin: 32px 0;
+    }
+
+    @media screen and (max-width: 500px) {
+      width: 100%;
+      margin: 24px 0;
+    }
+  }
+
+  &__toggle {
+    display: flex;
+    align-items: center;
+    border-radius: 100px;
+    border: 1px solid $main;
+    background-color: $white;
+    width: 100%;
+    max-width: 338px;
+
+    @media screen and (max-width: 500px) {
+      max-width: 288px;
+      margin: 0 auto;
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+}
+
+.warehouses-orders-header {
+  &__info {
+    @media screen and (max-width: 500px) {
+     width: 100%;
+    }
+ }
+}
+
+.warehouses-orders-header-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  @media screen and (max-width: 600px) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  &__item {
+    @media screen and (max-width: 500px) {
+      width: 100%;
+    }
+  }
+}
+
+.warehouses-orders-header-info-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 3px 11px;
+  border: 1px solid $main;
+  border-radius: 8px;
+
+  &:nth-child(2) {
+    padding: 4px 28px;
+  }
+
+  &__icon {
+    width: 24px;
+    fill: $icon;
+  }
+
+  &__text {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    line-height: 12px;
+
+    &--main {
+      color: $main;
+    }
+  }
+}
+
+.warehouses-orders-functions {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+
+  @media screen and (max-width: 1280px) {
+    gap: 32px;
+  }
+
+  @media screen and (max-width: 1050px) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  @media screen and (max-width: 600px) {
+    flex-direction: column;
+  }
+}
+
+.warehouses-orders-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  &__button {
+    position: relative;
+    width: 179px;
+    padding: 10px 20px;
+    border-radius: 100px;
+    border: none;
+    background-color: $white;
+    color: $text;
+    font-family: 'Regular';
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 20px;
+    text-align: center;
+    cursor: pointer;
+
+    @media (hover: hover) {
+      &:hover {
+        color: $main-light;
+      }
+    }
+
+    @media screen and (max-width: 500px) {
+      width: 154px;
+    }
+
+    &--active {
+      z-index: 2;
+      background-color: $main;
+      color: $white;
+
+      @media (hover: hover) {
+        &:hover {
+          color: $white;
+        }
+      }
+    }
+
+    &:not(:first-child) {
+      margin-left: -20px;
+
+      @media screen and (max-width: 500px) {
+        margin-left: -26px;
+      }
+    }
+  }
+}
+
+.warehouses-orders-filters {
+  &__form {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 16px;
+
+    @media screen and (max-width: 1050px) {
+      display: none;
+    }
+
+    &--mobile {
+      display: flex;
+      flex-direction: column;
+    }
+  }
+
+  &__input {
+    width: 100%;
+    padding: 16px;
+
+    .p-inputtext {
+      padding: 0;
+    }
+
+    .input-validation-icon {
+      display: none;
+    }
+  }
+
+  &__button {
+    display: none;
+
+    @media screen and (max-width: 1050px) {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 200px;
+      padding: 8px;
+      border: 1px solid $main;
+      border-radius: 100px;
+      font-family: 'Regular', sans-serif;
+      font-size: 14px;
+      line-height: 14px;
+    }
+
+    @media screen and (max-width: 600px) {
+      width: 338px;
+    }
+
+    @media screen and (max-width: 500px) {
+      width: 288px;
+    }
+  }
+
+  &__icon {
+    width: 25px;
+    fill: $icon;
+  }
+
+  &__modal {
+    border-radius: 20px;
+    width: 95%;
+    max-width: 500px;
+
+    & > .p-dialog-header {
+      border-radius: 20px 20px 0 0;
+      padding: 32px 48px 24px;
+
+      & > .p-dialog-title {
+        text-align: center;
+        font-family: 'Medium', sans-serif;
+        font-weight: 500;
+        font-size: 20px;
+        line-height: 24px;
+      }
+    }
+
+    & > .p-dialog-content {
+      border-radius: 0 0 20px 20px;
+      padding: 0 48px 32px;
+    }
+  }
+}
+
+
+.warehouses-orders-list-item {
+  display: flex;
+  flex-direction: column;
+  background-color: $white;
+  border-radius: 20px;
+  padding: 40px;
+  gap: 24px;
+
+  @media screen and (max-width: 1280px) {
+    padding: 24px;
+  }
+
+  @media screen and (max-width: 1100px) {
+    padding: 20px;
+  }
+
+  @media screen and (max-width: 500px) {
+    padding: 16px 8px;
+  }
+
+  &--customer {
+    flex-direction: row;
+    gap: 56px;
+
+    @media screen and (max-width: 1100px) {
+      gap: 40px;
+    }
+  }
+  
+  &__wrapper {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    width: 100%;
+    gap: 24px;
+
+    &--customer {
+      width: calc(100% - 256px);
+
+      @media screen and (max-width: 1100px) {
+        width: calc(100% - 160px);
+      }
+
+      @media screen and (max-width: 670px) {
+        width: 100%;
+        gap: 20px;
+      }
+    }
+  }
+
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    &--customer {
+      @media screen and (max-width: 744px) {
+        flex-direction: row !important;
+        gap: 0;
+      }
+
+      @media screen and (max-width: 670px) {
+        flex-direction: column-reverse !important;
+        gap: 20px;
+      }
+    }
+
+    @media screen and (max-width: 744px) {
+      flex-direction: column-reverse;
+      gap: 24px;
+    }
+  }
+
+  &__statuses {
+    width: 100%;
+  }
+
+  &__title {
+    font-family: 'Medium', sans-serif;
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 24px;
+  }
+
+  &__main {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 48px;
+
+    @media screen and (max-width: 500px) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+  }
+
+  &__info {
+    width: 100%;
+  }
+
+  &__button {
+    padding: 20px 40px;
+    border-radius: 100px;
+    background-color: $main;
+    border: none;
+    font-family: 'Regular', sans-serif;
+    font-size: 16px;
+    line-height: 16px;
+    text-decoration: none;
+    color: $white;
+    transition: 0.5s;
+    cursor: pointer;
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: $main-light;
+      }
+    }
+
+    @media screen and (max-width: 500px) {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      line-height: 14px;
+      padding: 14px 40px;
+      width: 100%;
+    }
+
+  }
+}
+
+.warehouses-orders-list-item-progress {
+  &__bar {
+    position: relative;
+
+    &>.CircularProgressbar-trail {
+      stroke: $bacground !important;
+    }
+
+    &>.CircularProgressbar-path {
+      stroke: $main !important;
+    }
+
+    &>.CircularProgressbar-text {
+      fill: $text !important;
+    }
+  }
+}
+
+.warehouses-orders-list-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  @media screen and (max-width: 500px) {
+    gap: 16px;
+  }
+
+  &__id {
+    display: flex;
+    align-items: center;
+    gap: 48px;
+
+    @media screen and (max-width: 670px) {
+      justify-content: space-between;
+      gap: 0;
+    }
+  }
+
+  &__number {
+  font-family: 'Regular', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 16px;
+  }
+
+  &__date {
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 16px;
+    color: $gray;
+  }
+
+  &__data {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    @media screen and (max-width: 670px) {
+      flex-direction: row;
+      justify-content: space-between;
+      gap: 0;
+    }
+  }
+
+  &__name {
+    font-family: 'Medium', sans-serif;
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 24px;
+
+    @media screen and (max-width: 1100px) {
+      font-size: 18px;
+    }
+  }
+
+  &__price {
+    font-family: 'Medium', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 20px;
+
+    @media screen and (max-width: 1100px)  {
+      display: none;
+    }
+
+    &--mobile {
+      display: none;
+
+      @media screen and (max-width: 1100px) {
+        display: block;
+      }
+    }
+  }
+}
+
+.warehouses-orders-list-item-statuses {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+
+  @media screen and (max-width: 670px) {
+    align-items: flex-start;
+  }
+
+  &__wrapper {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    @media screen and (max-width: 1100px) {
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+      max-width: 200px;
+    }
+
+    @media screen and (max-width: 744px) {
+     flex-direction: row;
+     max-width: none;   
+     width: 100%;
+    }
+
+    @media screen and (max-width: 500px) {
+      flex-direction: column;
+    }
+
+    &--customer {
+      @media screen and (max-width: 744px) {
+        flex-direction: column;
+        max-width: 200px;
+        width: max-content;
+      }
+      
+      @media screen and (max-width: 670px) {
+        max-width: none;
+        width: calc(100% - 120px);
+      } 
+  
+      @media screen and (max-width: 500px) {
+        width: calc(100% - 100px);
+      } 
+    }
+    
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-family: 'Regular', sans-serif;
+    font-size: 12px;
+    line-height: 12px;
+
+    @media screen and (max-width: 670px) {
+      padding: 6px;
+    }
+
+    &--payment {
+      border: 1px solid $main;
+      color: $main;
+    }
+
+    &--order {
+      border: 1px solid $text;
+    }
+
+    @media screen and (max-width: 1100px) {
+      width: 100%;
+    }
+  }
+}
+
+.warehouses-orders-list-item-additional {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+
+  &__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    box-shadow: 0px 4px 6px 0px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+
+    @media (hover:hover) {
+      &:hover {
+        &>.warehouses-orders-list-item-additional {
+          &__icon {
+            &>path {
+              fill: $main;
+            }
+          }
+        }
+      }
+    }
+
+    @media screen and (max-width: 1100px) {
+      width: 44px;
+      height: 44px;
+    }
+  }
+
+  &__icon {
+    height: 24px;
+
+    &>path {
+      fill: $icon;
+      transition: 0.5s;
+    }
+
+    @media screen and (max-width: 1100px) {
+      height: 18px;
+    }
+  }
+
+  @media screen and (max-width: 1250px) {
+    gap: 15px;
+  }
+}
+
+.warehouses-orders-list-item-data {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  &__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+
+    @media screen and (max-width: 700px) {
+      flex-direction: column;
+      gap: 0;
+    }
+  }
+
+  &__name {
+    font-family: 'Medium', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 20px;
+  }
+
+  &__text {
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 20px;
+
+    &--bold {
+      font-family: 'Medium', sans-serif;
+      font-weight: 500;
+      line-height: 22px;
+    }
+  }
+
+  &__wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  &--contractor,
+  &--provide,
+  &--realtor,
+  &--logistic  {
+    display: flex;
+    flex-direction: row;
+    gap: 48px;
+     
+    @media screen and (max-width: 1279px) {
+      flex-direction: column;
+      gap: 10px;
+    }
+  }
+}

@@ -1,0 +1,77 @@
+.button {
+
+  &-green {
+    background-color: $main;
+    border: none;
+    color: $white;
+    border-radius: 100px;
+  }
+
+  &-white {
+    background-color: $white;
+    border: solid 1px $main;
+    color: $text;
+    border-radius: 100px;
+  }
+
+  &--quantity {
+    width: 129px;
+    height: 40px;
+    line-height: 33px;
+    border-radius: 20px;
+    border: 1px solid $gray;
+    &_minus {
+      margin-left: 16px;
+      cursor: pointer;
+    }
+
+    &_plus {
+      margin-right: 16px;
+      cursor: pointer;
+    }
+
+    &_count {
+      margin: 0 16px 0 16px;
+    }
+  }
+
+  &__more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 40px;
+    margin-left: auto;
+    padding: 18px 40px;
+    border-radius: 100px;
+    background-color: $main;
+    border: none;
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 16px;
+    color: $white;
+    transition: 0.5s;
+    cursor: pointer;
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: $main-light;
+      }
+    }
+
+    @media screen and (max-width: 1280px) {
+      margin-top: 32px;
+    }
+
+    @media screen and (max-width: 744px) {
+      margin-top: 24px;
+    }
+
+    @media screen and (max-width: 500px) {
+      font-size: 14px;
+      line-height: 14px;
+      padding: 14px;
+      width: 100%;
+    }
+  }
+}

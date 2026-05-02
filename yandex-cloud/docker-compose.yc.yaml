@@ -1,0 +1,13 @@
+version: '3.7'
+
+services:
+  nginx:
+    image: {{ env.FRONTEND_IMAGE }}
+    ports:
+      - '80:80'
+      - '443:443'
+    restart: always
+    environment:
+      NGINX_CERT: {{ env.NGINX_CERT }}
+      NGINX_CERT_KEY: {{ env.NGINX_CERT_KEY }}
+      YC_CERT_ID: {{ env.YC_CERT_ID }}

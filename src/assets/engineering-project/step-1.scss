@@ -1,0 +1,322 @@
+.engineering-project-step1 {
+  padding: 40px;
+
+  @media screen and (max-width: 744px) {
+    padding: 20px 16px;
+  }
+
+  &__wrapper {
+    width: 100%;
+    max-width: 1840px;
+    margin: 0 auto; 
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    @media screen and (max-width: 500px) {
+      flex-direction: column;
+      align-items: start;
+      gap: 20px;
+    }
+  }
+
+  &__list {
+    margin: 40px 0;
+  }
+}
+
+.engineering-project-step1-main {
+  &__buttons {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 32px;
+
+    @media screen and (max-width: 500px) {
+      flex-direction: column-reverse;
+      gap: 16px;
+    }
+  }
+
+  &__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 200px;
+    height: 58px;
+    border-radius: 100px;
+    border: 1px solid $main;
+    background-color: $white;
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    transition: 0.5s;
+    cursor: pointer;
+
+    @media screen and (max-width: 500px) {
+      width: 100%;
+      height: 42px;
+    }
+
+    &--active {
+      background-color: $main;
+      color: $white;
+    }
+
+    &--disable {
+      background-color: $white;
+      color: $disable;
+      border: 1px solid $disable;
+      pointer-events: none;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: $main-light;
+        color: $white;
+        border: 1px solid $main-light;
+      }
+    }
+  }
+}
+
+.engineering-project-step1-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.engineering-project-step1-item {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  border-radius: 20px;
+  background-color: $white;
+  padding: 40px;
+}
+
+.engineering-project-step1-item-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  &__name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Medium', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 20px;
+  }
+
+  &__info {
+    width: 24px;
+    fill: $gray;
+    transition: 0.5s;
+    cursor: pointer;
+  }
+}
+
+.engineering-project-step1-item-header-toggle {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+
+  &__text {
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 20px;
+    color: $gray;
+  }
+}
+
+.engineering-project-step1-item-main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  &__description {
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 20px;
+    margin-bottom: 8px;
+  }
+
+  &__floors {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    &--disable {
+      color: $disable;
+      pointer-events: none;
+    }
+  }
+
+  &__floor {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 10px;
+    font-family: 'Medium', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 20px;
+    box-shadow: 0px 4px 6px 0px rgba(0, 0, 0, 0.1);
+    transition: 0.5s;
+    cursor: pointer;
+
+    &--active {
+      background-color: $main;
+      color: $white;
+    }
+
+    &--disable {
+      background-color: $disable;
+      pointer-events: none;
+    }
+
+    &--completed {
+      background-color: $completed;
+    }
+
+    &:not(&--active) {
+      @media (hover: hover) {
+        &:hover {
+          background-color: $main-light;
+          color: $white;
+        }
+      }
+    }
+  }
+
+  &__options,
+  &__suboptions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    &--disable {
+      color: $disable;
+      pointer-events: none;
+
+      .engineering-project-step1-item-main {
+        &__option,
+        &__suboption {
+          border: 1px solid $disable !important;
+          pointer-events: none;
+        }
+      }
+    }
+  }
+
+  &__option,
+  &__suboption {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 100px;
+    border: 1px solid $main;
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    transition: 0.5s;
+    cursor: pointer;
+
+    &--active {
+      background-color: $main;
+      color: $white;
+    }
+
+    &--disable {
+      background-color: $disable;
+      pointer-events: none;
+    }
+
+    &--completed {
+      background-color: $completed;
+    }
+
+    &:not(&--active) {
+      @media (hover: hover) {
+        &:hover {
+          background-color: $main-light;
+          color: $white;
+          border: 1px solid $main-light;
+        }
+      }
+    }
+  }
+
+  &__option {
+    padding: 14px 24px;
+    height: 42px;
+    font-size: 14px;
+    line-height: 14px;
+  }
+
+  &__suboption {
+    padding: 11px 24px;
+    height: 32px;
+    font-size: 12px;
+    line-height: 12px;
+  }
+
+  &__toggle {
+    width: 100%;
+    max-width: max-content;
+    margin-bottom: 8px;
+  }
+}
+
+.engineering-project-step1-item-main-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 42px;
+  border: 1px solid $main;
+  border-radius: 100px;
+
+  &__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    border-radius: 100px;
+    font-family: 'Regular', sans-serif;
+    padding: 12px 20px;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 16px;
+    text-wrap: nowrap;
+    transition: 0.5;
+    cursor: pointer;
+
+    &:not(:first-child) {
+      margin-left: -3%;
+    }
+
+    &--active {
+      background-color: $main;
+      color: $white;
+    }
+
+    &:not(&--active) {
+      @media (hover: hover) {
+        &:hover {
+          color: $main-light;
+        }
+      }
+    }
+  }
+}

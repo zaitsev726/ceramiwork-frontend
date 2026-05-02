@@ -1,0 +1,7 @@
+.eslintrc.json
+node_modules/
+.github/workflows/yandex-cloud.yml
+.prettierrc.json
+eslint.config.mjs
+vite.config.mjs
+yandex-cloud/

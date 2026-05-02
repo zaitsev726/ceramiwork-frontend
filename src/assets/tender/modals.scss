@@ -1,0 +1,588 @@
+.tender-modal {
+  border-radius: 20px 20px;
+  overflow: hidden;
+
+  &>.p-dialog-header {
+    padding: 32px 48px 0;
+    position: relative;
+
+    @media screen and (max-width: 500px) {
+      padding: 32px 16px 0;
+    }
+
+    &>.p-dialog-header-icons {
+      position: absolute;
+      right: 16px;
+      top: 16px;
+
+      .p-dialog-header-close-icon {
+        &>path {
+          fill: $icon;
+        }
+
+        @media (hover: hover) {
+          &:hover {
+            &>path {
+              fill: $main;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  &>.p-dialog-content {
+    padding: 0 48px 32px;
+
+    @media screen and (max-width: 500px) {
+      padding: 0 16px 24px;
+    }
+  }
+}
+
+.tender-modal-request {
+  width: 97%;
+  max-width: 800px;
+
+  @media screen and (max-width: 744px) {
+    max-width: 712px;
+  }
+
+  @media screen and (max-width: 500px) {
+    width: 90%;
+  }
+
+  &>.p-dialog-header {
+    &>.p-dialog-title {
+      display: flex;
+      justify-content: center;
+      font-family: 'Medium', sans-serif;
+      font-weight: 500;
+      font-size: 32px;
+      line-height: 40px;
+      color: $text;
+      margin-bottom: 32px;
+
+      @media screen and (max-width: 500px) {
+        font-size: 20px;
+        line-height: 24px;
+        margin-bottom: 24px;
+      }
+    }
+  }
+
+  &>.p-dialog-content {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    color: $text;
+
+
+    @media screen and (max-width: 500px) {
+      gap: 24px;
+    }
+  }
+
+  &__text {
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 20px;
+
+    @media screen and (max-width: 744px) {
+      font-size: 14px;
+      line-height: 16px;
+    }
+  }
+}
+
+.tender-modal-request-documents {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tender-modal-request-documents-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+
+  @media (hover: hover) {
+    &:hover {
+      &>.tender-modal-request-documents-item {
+        &__text {
+          color: $main-light;
+        }
+      }
+    }
+  }
+
+  &__icon {
+    width: 18px;
+    fill: $icon;
+  }
+
+  &__text {
+    text-decoration: underline;
+    color: $main;
+    transition: 0.5s;
+  }
+}
+
+.tender-modal-request-agreement {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+
+  &__input {
+    display: none;
+  }
+
+  &__checkbox {
+    position: relative;
+    width: 100%;
+    max-width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    border: 1px solid #bcbfbe;
+    cursor: pointer;
+
+    & svg {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: none;
+    }
+  }
+
+  &__text {
+    font-family: 'Light';
+    font-weight: 300;
+    font-size: 13px;
+    line-height: 13px;
+  }
+
+  &__input {
+    &:checked {
+      & ~ .tender-modal-request-agreement {
+        &__checkbox {
+          border: none;
+          background-color: $main;
+
+          & svg {
+            display: block;
+
+            & > path {
+              fill: $white;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.tender-modal-request-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  &__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    width: 165px;
+    border-radius: 100px;
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 16px;
+    border: 1px solid $main;
+    background-color: $white;
+    color: $text;
+    transition: 0.5s;
+    cursor: pointer;
+
+    @media screen and (max-width: 500px) {
+      width: 120px; 
+      font-size: 14px;
+      line-height: 14px;
+      padding: 13px;
+    }
+
+    &--active {
+      background-color: $main;
+      color: $white;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        border: 1px solid $main-light;
+        background-color: $main-light;
+        color: $white;
+      }
+    }
+  }
+}
+
+
+.tender-modal-request-sent {
+  width: 97%;
+  max-width: 547px;
+
+  @media screen and (max-width: 500px) {
+    width: 90%;
+  }
+
+  &>.p-dialog-header {
+    &>.p-dialog-title {
+      display: flex;
+      justify-content: center;
+      text-align: center;
+      font-family: 'Medium', sans-serif;
+      font-weight: 500;
+      font-size: 24px;
+      line-height: 24px;
+      color: $text;
+      margin-bottom: 32px;
+
+      @media screen and (max-width: 500px) {
+        font-size: 20px;
+        line-height: 24px;
+        margin-bottom: 24px;
+      }
+    }
+  }
+
+  &>.p-dialog-content {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    color: $text;
+
+
+    @media screen and (max-width: 500px) {
+      gap: 24px;
+    }
+  }
+
+  &__text {
+    text-align: center;
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 20px;
+
+    @media screen and (max-width: 744px) {
+      font-size: 14px;
+      line-height: 16px;
+    }
+  }
+
+  &__img {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    width: 115px;
+    height: 115px;
+    background-color: $hover;
+    border-radius: 15px;
+  }
+
+  &__icon {
+    width: 66px;
+
+    &>path {
+      fill: $main;
+    }
+  }
+}
+
+.tender-modal-signature {
+  width: 97%;
+  max-width: 800px;
+
+  @media screen and (max-width: 744px) {
+    max-width: 444px;
+  }
+
+  @media screen and (max-width: 500px) {
+    width: 90%;
+  }
+
+  &>.p-dialog-header {
+    &>.p-dialog-title {
+      display: flex;
+      justify-content: center;
+      font-family: 'Medium', sans-serif;
+      font-weight: 500;
+      font-size: 32px;
+      line-height: 40px;
+      text-align: center;
+      color: $text;
+      margin-bottom: 32px;
+
+      @media screen and (max-width: 744px) {
+        font-size: 20px;
+        line-height: 24px;
+      }
+
+      @media screen and (max-width: 500px) {
+        max-width: 200px;
+        margin: 0 auto 24px;
+      }
+    }
+  }
+
+  &>.p-dialog-content {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    color: $text;
+
+
+    @media screen and (max-width: 500px) {
+      gap: 24px;
+    }
+  }
+
+  &__text {
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 20px;
+
+    @media screen and (max-width: 744px) {
+      font-size: 14px;
+      line-height: 16px;
+    }
+  }
+
+  &__file {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+}
+
+.tender-modal-signature-documents {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tender-modal-signature-documents-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+
+  @media screen and (max-width: 500px) {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  &__file {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    @media (hover: hover) {
+      &:hover {
+        &>.tender-modal-signature-documents-item {
+          &__text {
+            color: $main-light;
+          }
+        }
+      }
+    }
+  }
+
+  &__icon {
+    width: 18px;
+    fill: $icon;
+  }
+
+  &__text {
+    text-decoration: underline;
+    color: $main;
+    transition: 0.5s;
+  }
+
+  &__status {
+    width: 190px;
+    height: 32px;
+
+    @media screen and (max-width: 1280px) {
+      width: 180px;
+    }
+
+    @media screen and (max-width: 500px) {
+      width: 100%;      
+    }
+  }
+}
+
+.tender-modal-signature-documents-item-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 16px;
+  border: 1px solid $main;
+  border-radius: 8px;
+
+  &__icon {
+    width: 12px;
+    fill: $main;
+
+    &--waiting {
+      fill: $gray;
+    }
+  }
+
+  &__text {
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 12px;
+    color: $text;
+  }
+}
+
+.tender-modal-signature-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  &__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    width: 165px;
+    border-radius: 100px;
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 16px;
+    border: 1px solid $main;
+    background-color: $white;
+    color: $text;
+    transition: 0.5s;
+    cursor: pointer;
+
+    @media screen and (max-width: 500px) {
+      width: 120px; 
+      font-size: 14px;
+      line-height: 14px;
+      padding: 13px;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        border: 1px solid $main-light;
+        background-color: $main-light;
+        color: $white;
+      }
+    }
+
+    &--active {
+      background-color: $main;
+      color: $white;
+    }
+
+    &--disable {
+      border: 1px solid $disable;
+      color: $disable;
+
+      @media (hover: hover) {
+        &:hover {
+          border: 1px solid $disable;
+          color: $disable;
+          background-color: $white;
+        }
+      }
+    }
+  }
+}
+
+.tender-modal-document {
+  width: 97%;
+  max-width: 1300px;
+
+  @media screen and (max-width: 744px) {
+    max-width: 700px;
+  }
+
+  @media screen and (max-width: 500px) {
+    width: 90%;
+  }
+
+  &>.p-dialog-content {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    color: $text;
+
+    @media screen and (max-width: 500px) {
+      gap: 24px;
+    }
+  }
+
+  &__download {
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    color: $text;
+  }
+}
+
+.tender-modal-document-buttons {
+  display: flex;
+  justify-content: flex-end;
+
+  &__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    width: 165px;
+    border-radius: 100px;
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 16px;
+    border: 1px solid $main;
+    background-color: $white;
+    color: $text;
+    transition: 0.5s;
+    cursor: pointer;
+
+    @media screen and (max-width: 500px) {
+      width: 100%; 
+      font-size: 14px;
+      line-height: 14px;
+      padding: 13px;
+    }
+
+    &--active {
+      background-color: $main;
+      color: $white;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        border: 1px solid $main-light;
+        background-color: $main-light;
+        color: $white;
+      }
+    }
+  }
+}

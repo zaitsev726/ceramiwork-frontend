@@ -1,0 +1,10 @@
+{
+    "chat.mcp.serverSampling": {
+        "frontend/.vscode/mcp.json: shadcn": {
+            "allowedModels": [
+                "copilot/gpt-4.1",
+                "copilot/claude-sonnet-4.5"
+            ]
+        }
+    }
+}

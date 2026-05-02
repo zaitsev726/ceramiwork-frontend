@@ -1,0 +1,10 @@
+@mixin standart-button($width: 176px, $height: 56px) {
+  width: $width;
+  height: $height;
+  border: 0;
+  padding: 8px 16px 8px 16px;
+  border-radius: 100px;
+  background-color: #89a51e;
+  color: $white;
+  cursor: pointer;
+}

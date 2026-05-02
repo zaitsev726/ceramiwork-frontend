@@ -1,0 +1,137 @@
+.referral {
+  &-wrapper {
+    background: $white;
+    border-radius: 20px;
+    box-shadow: 0px 5px 5px rgba(0, 0, 0, 0.1) !important;
+    padding: 24px;
+  }
+
+  &-percent {
+    border: 1px #000000 solid;
+    border-radius: 100px;
+    padding: {
+      top: 10px;
+      bottom: 10px;
+      left: 20px;
+      right: 20px;
+    }
+  }
+
+  &-block {
+    background: $white;
+    border-radius: 100px;
+    box-shadow: 0px 5px 5px rgba(0, 0, 0, 0.1) !important;
+    padding: 15px;
+    word-break: break-all;
+
+    & > .p-button {
+      padding: 0.5rem 1rem;
+    }
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .referral {
+    &-block {
+      border-radius: 40px;
+    }
+  }
+}
+
+.referral-form {
+  &__title {
+    text-align: center;
+    font-family: 'Medium', sans-serif;
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 24px;
+
+    @media screen and (max-width: 500px) {
+      font-size: 20px;
+    }
+  }
+
+  &__text {
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 20px;
+    text-align: center;
+    margin-bottom: 16px;
+
+    @media screen and (max-width: 500px) {
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+  }
+
+  &__wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+  }
+
+  &__block {
+    display: flex;
+    gap: 16px;
+  }
+
+  &__buttons {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid $main;
+    background-color: $white;
+    color: $text;
+    border-radius: 100px;
+    width: 150px;
+    padding: 20px;
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 16px;
+    transition: 0.5s;
+    cursor: pointer;
+
+    @media screen and (max-width: 500px) {
+      width: 110px;
+      padding: 14px;
+      font-size: 12px;
+      line-height: 12px;
+    }
+
+    &--active {
+      background-color: $main;
+      color: $white;
+    }
+
+    &--disabled {
+      background-color: $white !important;
+      color: $disable !important;
+      border: 1px solid $disable !important;
+      cursor: default;
+
+      &:hover {
+        background-color: $white !important;
+        color: $disable !important;
+        border: 1px solid $disable !important;
+      }
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: $main-light;
+        border: 1px solid $main-light;
+        color: $white;
+      }
+    }
+  }
+}

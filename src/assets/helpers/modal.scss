@@ -1,0 +1,186 @@
+.overlayy {
+  position: absolute;
+  top: -200px;
+  right: 0;
+  bottom: -200px;
+  left: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 100;
+}
+
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-height: 90%;
+  width: 90%;
+  max-width: 500px;
+  background-color: $white;
+  z-index: 11;
+  border-radius: 20px;
+  overflow: auto;
+
+  &--medium {
+    max-width: 700px;
+  }
+
+  &--large {
+    max-width: 1300px;
+  }
+
+  @media screen and (max-width: 970px) {
+    top: 50%;
+    max-height: 60%;
+  }
+
+  @media screen and (max-width: 744px) {
+    top: 45%;
+  }
+
+  @media screen and (max-width: 500px) {
+    border-radius: 15px;
+  }
+
+  &__wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 32px;
+    padding: 32px 48px;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+
+    @media screen and (max-width: 500px) {
+      gap: 24px;
+      padding: 32px 16px;
+    }
+  }
+
+  &__close {
+    position: absolute;
+    width: 24px;
+    top: 16px;
+    right: 16px;
+    fill: $icon;
+    transition: 0.5s;
+    cursor: pointer;
+
+    @media (hover: hover) {
+      &:hover {
+        scale: 1.2;
+        fill: $main;
+      }
+    }
+  }
+
+  &__main {
+    width: 100%;
+  }
+
+  &__buttons {
+    width: 100%;
+  }
+}
+
+.modal-header {
+  &__title {
+    text-align: center;
+    font-family: 'Medium', sans-serif;
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 24px;
+
+    @media screen and (max-width: 500px) {
+      font-size: 20px;
+    }
+  }
+}
+
+.modal-main {
+  &__text {
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 20px;
+
+    @media screen and (max-width: 500px) {
+      font-size: 14px;
+      line-height: 16px;
+    }
+
+    &--center {
+      text-align: center;
+    }
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+  }
+}
+
+.modal-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  @media screen and (max-width: 500px) {
+    flex-direction: column-reverse;
+    gap: 16px;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 165px;
+    height: 58px;
+    border-radius: 100px;
+    border: 1px solid $main;
+    background-color: $white;
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 16px;
+    transition: 0.5s;
+    cursor: pointer;
+
+    @media screen and (max-width: 500px) {
+      width: 100%;
+      height: 42px;
+      font-size: 14px;
+      line-height: 16px;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: $main-light;
+        border: 1px solid $main-light;
+        color: $white;
+      }
+    }
+
+    &--active {
+      background-color: $main;
+      color: $white;
+    }
+
+    &--disable {
+      background-color: $disable;
+      border: 1px solid $disable;
+      color: $white;
+
+      &:hover {
+        background-color: $disable;
+        border: 1px solid $disable;
+        color: $white;
+        cursor: default;
+      }
+    }
+  }
+}

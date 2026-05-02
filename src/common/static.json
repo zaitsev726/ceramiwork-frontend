@@ -1,0 +1,540 @@
+{
+  "header": {
+    "common": {
+      "partnerLink": "Партнерам",
+      "aboutLink": "О нас",
+      "city": "Москва"
+    },
+    "guest": {
+      "routes": [
+        {
+          "label": "Проекты",
+          "route": "/projects"
+        }
+      ],
+      "button": {
+        "label": "Войти",
+        "route": "/login"
+      }
+    },
+    "customer": {
+      "routes": [
+        {
+          "label": "Проекты",
+          "route": "/projects"
+        }
+      ],
+      "button": {
+        "label": "Портфель",
+        "route": "/portfolio"
+      }
+    },
+    "admin": {
+      "routes": [
+        {
+          "label": "Проекты",
+          "route": "/projects"
+        }
+      ],
+      "button": {
+        "label": "Инвестиции",
+        "route": "/portfolio"
+      }
+    },
+    "roles": {
+      "lite": "LITE",
+      "pro": "PRO"
+    }
+  },
+  "footer": {
+    "socialLinks": [
+      {
+        "name": "vk",
+        "link": ""
+      },
+      {
+        "name": "telegram",
+        "link": ""
+      },
+      {
+        "name": "youtube",
+        "link": ""
+      },
+      {
+        "name": "instagram",
+        "link": ""
+      }
+    ],
+    "infoList": {
+      "title": "Информация",
+      "data": [
+        {
+          "label": "Юридические документы",
+          "link": "https://kalitka.moscow/dokumenti"
+        },
+        {
+          "label": "Контакты",
+          "link": "https://kalitka.moscow/kontakti"
+        },
+        {
+          "label": "О нас",
+          "link": "https://kalitka.moscow/about"
+        },
+        {
+          "label": "ЭДО",
+          "link": "https://kalitka.moscow/edo"
+        }
+      ]
+    },
+    "calcList": {
+      "title": "Калькулятор",
+      "data": [
+        {
+          "label": "Ипотечный",
+          "link": "https://kalitka.moscow/ipoteka"
+        },
+        {
+          "label": "Инвестиционный",
+          "link": "https://kalitka.moscow/investitsii"
+        }
+      ]
+    },
+    "addList": {
+      "title": "Партнерам"
+    },
+    "addressList": {
+      "name": "ООО \"Джентльмены\"",
+      "inn": {
+        "label": "ИНН",
+        "value": "5406828154"
+      },
+      "ogrn": {
+        "label": "ОГРН",
+        "value": "1225400052228"
+      },
+      "address": "630099, Новосибирская область, г Новосибирск, ул Урицкого, д. 6, помещ. 58",
+      "email": ""
+    },
+    "disclaimers": {
+      "instagram": "*принадлежат Meta, признанной в РФ экстремистской организацией и ее деятельность запрещена на территории РФ",
+      "tos": "Использование сайта означает согласие с <span>Пользовательским соглашением</span>  и <span>Политикой обработки персональных данных</span>"
+    },
+    "help": "Помощь",
+    "tabBar": {
+      "store": "Маркет",
+      "orders": "Заказы",
+      "cart": "Корзина",
+      "villages": "Поселки",
+      "warehouse": "Склад",
+      "nomenclature": "Смета",
+      "documents": "Документы",
+      "profile": "Профиль",
+      "menu": {
+        "title": "Меню",
+        "data": {
+          "label": "Данные",
+          "link": "/profile"
+        },
+        "documents": {
+          "label": "Документы",
+          "link": "/profile/documents"
+        },
+        "referral": {
+          "label": "Реферальная программа",
+          "link": "/profile/referral"
+        },
+        "users": {
+          "label": "Пользователи",
+          "link": "/users"
+        },
+        "buildingStructures": {
+          "label": "Типовые узлы",
+          "link": "/building-structures"
+        },
+        "warehouse": {
+          "label": "Склад",
+          "link": "/warehouses"
+        },
+        "support": {
+          "label": "Связаться с поддержкой"
+        }
+      }
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Вход",
+      "button": "Войти",
+      "registrationButton": "Зарегистрироваться",
+      "forget": "Забыли пароль?",
+      "labels": {
+        "email": "Почта",
+        "password": "Пароль"
+      },
+      "placeholders": {
+        "email": "ivanov@mail.ru",
+        "password": "Введите значение"
+      }
+    },
+    "registration": {
+      "title": "Регистрация",
+      "button": "Зарегистрироваться",
+      "tos": "Согласие на обработку персональных данных",
+      "labels": {
+        "phoneNumber": "Телефон",
+        "email": "Почта",
+        "password": "Пароль",
+        "confirmPassword": "Повтор пароля"
+      },
+      "placeholders": {
+        "phoneNumber": "7(999)348-48-48",
+        "email": "ivanov@mail.ru",
+        "password": "Введите значение",
+        "confirmPassword": "Введите значение"
+      }
+    },
+    "passwordRestore": {
+      "title": "Смена пароля",
+      "button": "Далее",
+      "labels": {
+        "email": "Почта"
+      },
+      "info": "Проверьте ваш почтовый ящик",
+      "description": "Мы отправили инструкции по смене пароля на ваш почтовый ящик",
+      "timer": "Отправка следующего письма возобновится через",
+      "timerRetry": "Отправить письмо повторно",
+      "placeholders": {
+        "email": "ivanov@mail.ru"
+      },
+      "passwordLabel": "Новый пароль",
+      "passwordRepeatLabel": "Повтор пароля",
+      "passwordInput": "Введите значение",
+      "requestButton": "Подтвердить"
+    }
+  },
+  "orders": {
+    "orderType": {
+      "active": "Текущие",
+      "archive": "Архивные"
+    },
+    "empty": {
+      "title": "Список заказов пуст",
+      "button": "Перейти к покупкам"
+    }
+  },
+  "cart": {
+    "title": "Оформление заказа",
+    "emptyBlock": {
+      "notification": "В вашей корзине пока нет товаров",
+      "button": "Перейти к покупкам"
+    }
+  },
+  "partners": {
+    "requests": "Заявки на партнерство",
+    "number": "Заявка №",
+    "orgName": "Наименование организации",
+    "phoneNumber": "Номер телефона",
+    "inn": "ИНН",
+    "kpp": "КПП",
+    "ogrn": "ОГРН",
+    "region": "Область",
+    "reject": "Отклонить",
+    "approve": "Одобрить",
+    "changeStatus": "Изменить статус заявки",
+    "inactive": "Новые",
+    "active": "Одобренные",
+    "disabled": "Отклоненные"
+  },
+  "partnersRequest": {
+    "orgDetails": "Данные организации",
+    "application": "Подача заявки",
+    "orgName": "Наименование",
+    "ogrn": "ОГРН",
+    "ogrnip": "ОГРНИП",
+    "legalAddress": "Юридический адрес",
+    "responsiblePersonName": "ФИО ответственного лица",
+    "inn": "ИНН",
+    "kpp": "КПП",
+    "phoneNumber": "Номер телефона",
+    "partnerType": "Выберите тип партнёрства",
+    "workType": "Выберите тип работ",
+    "city": "Выберите область работы",
+    "placeholders": {
+      "orgName": "ООО “Звезда”",
+      "inn": "540000000",
+      "kpp": "540000000",
+      "ogrn": "540000000000",
+      "ogrnip": "540000000000",
+      "phoneNumber": "+7(999)435-65-45",
+      "legalAdress": "Московская область, г. Москва, ул. Ленина, 15",
+      "responsiblePersonName": "Фамилия Имя Отчество"
+    },
+    "disabled": "Отклоненные",
+    "new": "Новая",
+    "approved": "Одобрена",
+    "rejected": "Отклонена"
+  },
+  "profile": {
+    "personalData": "Личные данные",
+    "orgData": "Данные организации",
+    "legalName": "Наименование",
+    "legalAddress": "Юридический адрес",
+    "fullName": "ФИО",
+    "date": "Дата рождения",
+    "email": "Почта",
+    "phoneNumber": "Номер телефона",
+    "region": "Область",
+    "password": "Пароль",
+    "confirmPassword": "Повторите пароль",
+    "currentPassword": "Текущий пароль",
+    "newPassword": "Новый пароль",
+    "passport": "Серия и номер паспорта",
+    "passportIssuedBy": "Кем выдан",
+    "passportIssueDate": "Когда выдан",
+    "residenceAddress": "Адрес прописки",
+    "registrationAddress": "Адрес регистрации",
+    "orgDetails": "Реквизиты организации",
+    "bankDetails": "Банковские реквизиты",
+    "authorityGround": "Основание полномочий",
+    "responsiblePersonName": "ФИО ответственного лица",
+    "selectedOrgForm": "Форма организации",
+    "orgName": "Наименование организации",
+    "ogrn": "ОГРН",
+    "ogrnip": "ОГРНИП",
+    "inn": "ИНН",
+    "snils": "СНИЛС",
+    "kpp": "КПП",
+    "bankName": "Наименование банка",
+    "bankAccount": "Расчетный счет",
+    "bic": "БИК",
+    "correspondentAccount": "Корреспондентский счет",
+    "emailConfirm": "Пожалуйста, подтвердите электронную почту",
+    "placeholders": {
+      "name": "Иванов Иван Иванович",
+      "phoneNumber": "+7 999 435 65 45",
+      "dateOfBirth": "23.09.1980",
+      "legalName": "ООО “Звезда”",
+      "phoneNumber": "+7 999 435 65 45",
+      "passport": "5400 000000",
+      "passportIssuedBy": "ГУ МВД РОССИИ ПО НОВОСИБИРСКОЙ ОБЛАСТИ",
+      "passportIssueDate": "27.10.2023",
+      "ogrn": "000000000000000",
+      "snils": "5400345678",
+      "inn": "0000000000",
+      "legalInn": "0000000000",
+      "kpp": "000000000",
+      "bankName": "ПАО “Сбербанк”",
+      "bankInn": "540000000",
+      "bic": "000000000",
+      "bankAccount": "00000000000000000000",
+      "correspondentAccount": "3010100000000000000",
+      "legalAddress": "Московская обл., г. Москва, ул. Ленина 15",
+      "residenceAddress": "Российская федерация, г. Новосибирск, ул. Нарымская, д.27, кв. 1101",
+      "info": {
+        "name": "Фамилия Имя Отчество",
+        "orgName": "Название организации"
+      }
+    }
+  },
+  "referral": {
+    "referral": "Реферальная программа",
+    "info": "Поделитесь реферальной ссылкой и получите % от суммы покупки",
+    "firstStep": "Шаг 1",
+    "secondStep": "Шаг 2",
+    "shareLink": "Делитесь ссылкой",
+    "agreement": "Нажимая на кнопку поделиться ссылкой, вы соглашаетесь с условиями программы",
+    "copy": "Скопировать",
+    "copied": "Скопировано",
+    "bonuses": "Выводите бонусы",
+    "orders": "Заказы",
+    "amount": "Выведено",
+    "fundsAvailable": "Доступно к выводу",
+    "cashout": "Вывести бонусы"
+  },
+  "users": {
+    "list": {
+      "title": "Пользователи",
+      "requestButton": "Заявки",
+      "filters": [
+        {
+          "label": "Роль",
+          "roleFilters": [
+            {
+              "name": "Представитель",
+              "value": "REPRESENTATIVE"
+            },
+            {
+              "name": "Заказчик",
+              "value": "CUSTOMER"
+            },
+            {
+              "name": "Поставщик",
+              "value": "PROVIDER"
+            },
+            {
+              "name": "Риелтор",
+              "value": "REALTOR"
+            },
+            {
+              "name": "Логист",
+              "value": "LOGISTIC"
+            },
+            {
+              "name": "Строитель",
+              "value": "BUILDER"
+            },
+            {
+              "name": "Технадзор",
+              "value": "TECHNICAL_SUPERVISION"
+            },
+            {
+              "name": "Ремонт",
+              "value": "REPAIRMAN"
+            },
+            {
+              "name": "Мебель",
+              "value": "FURNITURE_MAKER"
+            },
+            {
+              "name": "Геолог",
+              "value": "GEOLOGIST"
+            }
+          ]
+        }
+      ],
+      "card": {
+        "id": "ID",
+        "role": "Роль",
+        "button": "Перейти"
+      }
+    },
+    "profile": {
+      "fields": {
+        "name": "ФИО",
+        "phoneNumber": "Номер телефона",
+        "email": "Почта",
+        "passportNumber": "Серия и номер паспорта",
+        "passportIssuedBy": "Кем выдан",
+        "passportIssueDate": "Когда выдан",
+        "role": "Роль:",
+        "referal": "Реферальная ссылка:",
+        "region": "Область",
+        "ogrn": "ОГРН",
+        "inn": "ИНН",
+        "kpp": "КПП",
+        "bankName": "Наименование банка",
+        "bic": "БИК банка",
+        "bankAccount": "Расчетный счет",
+        "correspondentAccount": "Корреспондентский счет"
+      },
+      "table": {
+        "fields": {
+          "id": "ID Заказа",
+          "date": "Дата заказа",
+          "amount": "Стоимость заказа",
+          "bonus": "Вознаграждение"
+        },
+        "footer": {
+          "labels": {
+            "orders": "Заказы",
+            "amount": "Общая сумма",
+            "bonus": "Сумма вознаграждения"
+          }
+        }
+      }
+    }
+  },
+  "regions": {
+    "list": {
+      "title": "Регионы",
+      "filters": [
+        {
+          "label": "Регион",
+          "regionFilters": [
+            {
+              "name": "Московская область",
+              "value": "MOSCOW_REGION"
+            },
+            {
+              "name": "Томская область",
+              "value": "TOMSK_REGION"
+            },
+            {
+              "name": "Новосибирская область",
+              "value": "NOVOSIBIRSK_REGION"
+            },
+            {
+              "name": "Ленинградская область",
+              "value": "LENINGRAD_REGION"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "offers": {
+    "list": {
+      "title": "Коммерческое предложение на материалы",
+      "filters": [
+        {
+          "label": "Категория",
+          "fields": []
+        },
+        {
+          "label": "Область",
+          "fields": []
+        }
+      ],
+      "organisationName": "Наименование организации:",
+      "organisationNumber": "Номер телефона:",
+      "organisationLocation": "Область:",
+      "buttonText": "Перейти"
+    },
+    "category": {
+      "title": "Выберите категорию"
+    }
+  },
+  "offer": {
+    "table": {
+      "title": "Заполните срок изготовления и цену за единицу материала",
+      "fields": {
+        "number": "№",
+        "name": "Наименование",
+        "task": "Тех. задание",
+        "minCount": "Минимальное кратное кол-во в заказе",
+        "deadline": "Срок изготовления (дней)",
+        "amount": "Минимальная цена за единицу товара, ₽",
+        "maxPrice": "Максимальная цена за единицу товара, ₽"
+      }
+    },
+    "pro": {
+      "title": "Выберите категорию",
+      "tableTitle": "Заполните таблицу номенклатуры",
+      "sendButton": "Отправить"
+    }
+  },
+  "notFound": {
+    "title": "Страница не найдена",
+    "descsription": "Извините, такой страницы у нас нет. Мы поможем найти нужную информацию.",
+    "buttonText": "Перейти на главную страницу"
+  },
+  "buttons": {
+    "loadMore": {
+      "label": "Посмотреть еще"
+    },
+    "save": "Сохранить",
+    "back": "Назад",
+    "done": "Готово",
+    "forward": "Далее"
+  },
+  "notifications": {
+    "error": {
+      "header": "Что-то пошло не так",
+      "message": "Проверьте соединение с интернетом или обновите страницу"
+    },
+    "referral": {
+      "header": "Заявка на вывод бонусных средств успешно отправлена",
+      "message": "Ожидайте сформированный документ"
+    }
+  }
+}

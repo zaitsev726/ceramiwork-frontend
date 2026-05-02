@@ -1,0 +1,249 @@
+.wrapper-table {
+  width: 100%;
+  height: 100%;
+  max-height: 360px;
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  &--open {
+    max-height: none;
+  }
+
+  /* width */
+  &::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+
+  /* Track */
+  &::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 100px;
+  }
+
+  /* Handle */
+  &::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 100px;
+  }
+}
+
+.table {
+  border: 1px solid $gray;
+  border-radius: 20px;
+  overflow: hidden;
+  border-spacing: 0;
+}
+
+.table-head {
+  &__item {
+    padding: 20px;
+    width: 100%;
+    min-width: 158px;
+    height: 56px;
+    
+    border: 1px solid $gray;
+    border-top: none;
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 10px;
+    line-height: 12px;
+    text-align: center;
+
+    &:first-child {
+      border-left: none;
+      width: 70px;
+      min-width: 70px;
+    }
+
+    &:last-child {
+      border-right: none;
+    }
+
+    &--warehouses-order {
+      &:first-child {
+        border-left: none;
+        width: 150px;
+        min-width: 150px;
+
+        @media screen and (max-width: 744px) {
+          border-left: none;
+          width: 70px;
+          min-width: 70px;
+        }
+      }
+    }
+  }
+
+  &__input {
+    width: 100%;
+    height: 100%;
+    padding: 10px 30px;
+    border: none;
+    text-align: center;
+    box-sizing: border-box;
+    resize: none;
+  }
+
+}
+
+.table-body {
+  &__item {
+    width: 100%;
+    min-width: 158px;
+    height: 60px;
+    // padding: 10px 20px;
+    border: 1px solid $gray;
+    border-top: none;
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 24px;
+    text-align: center;
+    position: relative;
+
+    &:first-child {
+      border-left: none;
+      width: 70px;
+      min-width: 70px;
+    }
+
+    &:last-child {
+      border-right: none;
+    }
+
+    &--name {
+      min-width: 300px;     
+      padding: 0 20px; 
+      text-align: left;
+    }
+
+    &--edit {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;  
+      width: 100%;
+      height: 100%;
+      background-color: $hover;
+      cursor: pointer;
+    }
+
+    &--invalid{
+      background: $deleted;
+    }
+  }
+
+  &__input {
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 24px; 
+    text-align: center;
+    padding: 0 16px;
+    width: 100%;
+    height: 100%;
+    border: none;
+    background-color: transparent;
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+  }
+
+  &__icon {
+    fill: $icon;
+    height: 24px;
+    cursor: pointer;
+  }
+}
+
+.table-body-tooltip {
+  position: absolute;
+  z-index: 2;
+  width: max-content;
+  top: 80%;
+  right: 30%;
+  
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0; /* At the bottom of the tooltip */
+    right: 25px;
+    z-index: 2;
+    margin-top: -5px;
+    width: 10px;
+    height: 10px;
+    background-color: $white;
+    border-right: 1px solid $gray;
+    border-top: 1px solid $gray;
+    border-radius: 3px;
+    transform: rotate(-45deg);
+  }
+
+  &--left {
+    top: 0px;
+    left: -350px;
+
+    &::after {
+      top: 50%; /* At the left of the tooltip */
+      right: -5px;
+      z-index: 2;
+      margin-top: -5px;
+      transform: rotate(45deg);
+    }
+  }
+
+  &--right {
+    top: 0px;
+    right: -350px;
+
+    &::after {
+      top: 50%; /* At the left of the tooltip */
+      left: -5px;
+      z-index: 2;
+      margin-top: -5px;
+      transform: rotate(230deg);
+    }
+  }
+
+  &__text {
+    display: block;
+    max-width: 416px;
+    max-height: 65px;
+    padding: 16px;
+    background-color: $white;
+    border: 1px solid $gray;
+    border-radius: 8px;
+    overflow: auto;
+
+    /* width */
+    &::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+
+    /* Track */
+    &::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 100px;
+    }
+
+    /* Handle */
+    &::-webkit-scrollbar-thumb {
+      background: #888;
+      border-radius: 100px;
+    }
+  }
+
+  
+}

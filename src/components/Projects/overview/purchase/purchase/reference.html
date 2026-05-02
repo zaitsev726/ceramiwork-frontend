@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Estate Share Purchase Modal</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/umd/lucide.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background-color: #f3f4f6;
+            padding: 20px;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 50;
+        }
+
+        .modal {
+            background-color: white;
+            border-radius: 16px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            max-width: 64rem;
+            width: 100%;
+            max-height: 90vh;
+            overflow: hidden;
+        }
+
+        .modal-header {
+            background: linear-gradient(to right, #2563eb, #9333ea);
+            color: white;
+            padding: 24px;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 4px;
+            transition: color 0.2s;
+        }
+
+        .close-btn:hover {
+            color: #e5e7eb;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .header-subtitle {
+            color: #bfdbfe;
+            margin: 0;
+        }
+
+        .modal-body {
+            padding: 24px;
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            gap: 24px;
+            max-height: calc(90vh - 180px);
+            overflow-y: auto;
+        }
+
+        .left-column {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .section-title {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 12px;
+        }
+
+        .buyer-type-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .buyer-type-btn {
+            padding: 16px;
+            border-radius: 12px;
+            border: 2px solid #e5e7eb;
+            background: white;
+            color: #6b7280;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .buyer-type-btn:hover {
+            border-color: #d1d5db;
+        }
+
+        .buyer-type-btn.active {
+            border-color: #3b82f6;
+            background-color: #eff6ff;
+            color: #1d4ed8;
+        }
+
+        .buyer-type-icon {
+            margin: 0 auto 8px;
+            display: block;
+        }
+
+        .investment-overview {
+            background-color: #f9fafb;
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .overview-title {
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .overview-details {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .detail-label {
+            color: #6b7280;
+        }
+
+        .detail-value {
+            font-weight: 500;
+        }
+
+        .detail-row.total {
+            border-top: 1px solid #e5e7eb;
+            padding-top: 8px;
+        }
+
+        .detail-row.total .detail-label {
+            color: #1f2937;
+            font-weight: 600;
+        }
+
+        .detail-row.total .detail-value {
+            font-weight: 700;
+            color: #059669;
+        }
+
+        .progress-bar {
+            margin-top: 12px;
+        }
+
+        .progress-bg {
+            background-color: #e5e7eb;
+            border-radius: 9999px;
+            height: 8px;
+        }
+
+        .progress-fill {
+            background: linear-gradient(to right, #34d399, #3b82f6);
+            height: 8px;
+            border-radius: 9999px;
+            width: 64%;
+            transition: width 0.3s;
+        }
+
+        .progress-text {
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: 4px;
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .amount-input {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .amount-input:focus {
+            border-color: #3b82f6;
+        }
+
+        .input-suffix {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        .input-help {
+            margin-top: 8px;
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .input-help ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .input-help li {
+            margin-bottom: 2px;
+        }
+
+        .quick-amounts {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        .quick-amount-btn {
+            padding: 8px 12px;
+            font-size: 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .quick-amount-btn:hover {
+            background-color: #f9fafb;
+        }
+
+        .right-column {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .document-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #374151;
+            font-weight: 600;
+        }
+
+        .document-preview {
+            background-color: #f9fafb;
+            border-radius: 12px;
+            padding: 16px;
+            height: 384px;
+            overflow-y: auto;
+            border: 1px solid #e5e7eb;
+        }
+
+        .document-content {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #374151;
+            white-space: pre-wrap;
+        }
+
+        .document-note {
+            font-size: 12px;
+            color: #6b7280;
+            background-color: #fffbeb;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .modal-footer {
+            border-top: 1px solid #e5e7eb;
+            background-color: #f9fafb;
+            padding: 24px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .footer-info {
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .info-row {
+            margin-bottom: 4px;
+        }
+
+        .info-label {
+            color: #6b7280;
+        }
+
+        .info-value {
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        .info-value.green {
+            color: #059669;
+        }
+
+        .buy-btn {
+            background: linear-gradient(to right, #2563eb, #9333ea);
+            color: white;
+            padding: 12px 32px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 18px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            min-width: 200px;
+        }
+
+        .buy-btn:hover {
+            background: linear-gradient(to right, #1d4ed8, #7c3aed);
+            transform: scale(1.05);
+        }
+
+        .buy-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        @media (max-width: 768px) {
+            .modal-body {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .buy-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="modal-overlay">
+    <div class="modal">
+        <!-- Header -->
+        <div class="modal-header">
+            <button class="close-btn" onclick="closeModal()">
+                <i data-lucide="x" width="24" height="24"></i>
+            </button>
+            <div class="header-content">
+                <i data-lucide="building" width="32" height="32"></i>
+                <div>
+                    <h2 class="header-title">Purchase Real Estate Shares</h2>
+                    <p class="header-subtitle">Luxury Downtown Apartment Complex</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Body -->
+        <div class="modal-body">
+            <!-- Left Column -->
+            <div class="left-column">
+                <!-- Buyer Type Selector -->
+                <div>
+                    <label class="section-title">Buyer Type</label>
+                    <div class="buyer-type-grid">
+                        <button class="buyer-type-btn active" onclick="setBuyerType('individual')">
+                            <i data-lucide="user" class="buyer-type-icon" width="24" height="24"></i>
+                            <div style="font-size: 14px; font-weight: 500;">Individual</div>
+                        </button>
+                        <button class="buyer-type-btn" onclick="setBuyerType('juridical')">
+                            <i data-lucide="building" class="buyer-type-icon" width="24" height="24"></i>
+                            <div style="font-size: 14px; font-weight: 500;">Company</div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Investment Information -->
+                <div class="investment-overview">
+                    <h3 class="overview-title">
+                        <i data-lucide="dollar-sign" width="20" height="20"></i>
+                        Investment Overview
+                    </h3>
+                    <div class="overview-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Total Property Value:</span>
+                            <span class="detail-value">$50,000</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Already Invested:</span>
+                            <span class="detail-value">$32,000</span>
+                        </div>
+                        <div class="detail-row total">
+                            <span class="detail-label">Available to Invest:</span>
+                            <span class="detail-value">$18,000</span>
+                        </div>
+                    </div>
+
+                    <div class="progress-bar">
+                        <div class="progress-bg">
+                            <div class="progress-fill"></div>
+                        </div>
+                        <div class="progress-text">64.0% funded</div>
+                    </div>
+                </div>
+
+                <!-- Share Amount Selector -->
+                <div>
+                    <label class="section-title">Investment Amount</label>
+                    <div class="input-group">
+                        <input type="number" class="amount-input" value="1000" min="100" max="18000" step="100"
+                               placeholder="Enter amount" onchange="updateAmount(this.value)">
+                        <div class="input-suffix">USD</div>
+                    </div>
+                    <div class="input-help">
+                        <ul>
+                            <li>• Minimum investment: $100</li>
+                            <li>• Must be divisible by $100</li>
+                            <li>• Your share: <span id="sharePercentage">2.00%</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="quick-amounts">
+                        <button class="quick-amount-btn" onclick="setQuickAmount(500)">$500</button>
+                        <button class="quick-amount-btn" onclick="setQuickAmount(1000)">$1,000</button>
+                        <button class="quick-amount-btn" onclick="setQuickAmount(5000)">$5,000</button>
+                        <button class="quick-amount-btn" onclick="setQuickAmount(10000)">$10,000</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="right-column">
+                <div class="document-title">
+                    <i data-lucide="file-text" width="20" height="20"></i>
+                    <h3>Document Preview</h3>
+                </div>
+
+                <div class="document-preview">
+                        <pre class="document-content" id="documentContent">INDIVIDUAL INVESTOR AGREEMENT
+
+Property: Luxury Downtown Apartment Complex
+Investment Amount: $1,000
+Share Percentage: 2.00%
+
+Terms:
+• Minimum investment: $100
+• Expected annual return: 8-12%
+• Investment period: 5 years
+• Quarterly dividend payments
+• Right to sell shares on secondary market
+
+By signing, you agree to the terms and conditions outlined in the full prospectus.</pre>
+                </div>
+
+                <div class="document-note">
+                    <strong>Note:</strong> This is a preview of your investment agreement. The complete legal document will be provided upon purchase completion.
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="modal-footer">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <div class="info-row">
+                        <span class="info-label">Investment Amount: </span>
+                        <span class="info-value" id="footerAmount">$1,000</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Expected Annual Return: </span>
+                        <span class="info-value green">8-12%</span>
+                    </div>
+                </div>
+
+                <button class="buy-btn" onclick="purchaseShares()">
+                    Purchase Shares - <span id="buttonAmount">$1,000</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentBuyerType = 'individual';
+    let currentAmount = 1000;
+    const totalInvestment = 50000;
+
+    const individualDocument = `INDIVIDUAL INVESTOR AGREEMENT
+
+Property: Luxury Downtown Apartment Complex
+Investment Amount: $AMOUNT
+Share Percentage: PERCENTAGE%
+
+Terms:
+• Minimum investment: $100
+• Expected annual return: 8-12%
+• Investment period: 5 years
+• Quarterly dividend payments
+• Right to sell shares on secondary market
+
+By signing, you agree to the terms and conditions outlined in the full prospectus.`;
+
+    const juridicalDocument = `CORPORATE INVESTOR AGREEMENT
+
+Entity Investment Contract
+Property: Luxury Downtown Apartment Complex
+Corporate Investment: $AMOUNT
+Equity Share: PERCENTAGE%
+
+Corporate Terms:
+• Minimum corporate investment: $100
+• Institutional return rate: 8-12% annually
+• 5-year investment commitment
+• Quarterly institutional distributions
+• Corporate governance rights included
+• Transferability subject to board approval
+
+This agreement is subject to corporate investment regulations and tax implications.`;
+
+    function setBuyerType(type) {
+        currentBuyerType = type;
+
+        // Update button states
+        document.querySelectorAll('.buyer-type-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        event.target.closest('.buyer-type-btn').classList.add('active');
+
+        updateDocument();
+    }
+
+    function updateAmount(value) {
+        const amount = parseInt(value) || 0;
+        const roundedAmount = Math.round(amount / 100) * 100;
+        currentAmount = Math.min(roundedAmount, 18000);
+
+        // Update input value
+        document.querySelector('.amount-input').value = currentAmount;
+
+        updateDocument();
+        updateFooter();
+    }
+
+    function setQuickAmount(amount) {
+        currentAmount = amount;
+        document.querySelector('.amount-input').value = amount;
+        updateDocument();
+        updateFooter();
+    }
+
+    function updateDocument() {
+        const percentage = ((currentAmount / totalInvestment) * 100).toFixed(2);
+        const template = currentBuyerType === 'individual' ? individualDocument : juridicalDocument;
+
+        const content = template
+            .replace('$AMOUNT', `$${currentAmount.toLocaleString()}`)
+            .replace('PERCENTAGE', percentage);
+
+        document.getElementById('documentContent').textContent = content;
+        document.getElementById('sharePercentage').textContent = `${percentage}%`;
+    }
+
+    function updateFooter() {
+        document.getElementById('footerAmount').textContent = `$${currentAmount.toLocaleString()}`;
+        document.getElementById('buttonAmount').textContent = `$${currentAmount.toLocaleString()}`;
+    }
+
+    function closeModal() {
+        alert('Modal closed');
+    }
+
+    function purchaseShares() {
+        alert(`Purchasing ${currentAmount} USD worth of shares as ${currentBuyerType} investor`);
+    }
+
+    // Initialize Lucide icons
+    lucide.createIcons();
+</script>
+</body>
+</html>

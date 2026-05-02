@@ -1,0 +1,326 @@
+@import 'engineering-project';
+@import 'step-1';
+@import 'step-2';
+
+.engineering-project-steps-swiper-slide {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  &.slide-selected {
+    border: 1px solid $main;
+
+    .engineering-project-steps-swiper-slide {
+      &__name {
+        color: $main;
+      }
+      
+      &__soon {
+        color: $main;
+        background-color: transparent;
+      }
+    }
+  }
+
+  &:not(.slide-selected) {
+    @media (hover: hover) {
+      &:hover {
+        cursor: pointer;
+
+        .engineering-project-steps-swiper-slide {
+          &__name {
+            color: $main-light;
+          }
+
+          &__soon {
+            color: $main-light;
+            background-color: transparent;
+          }
+        }
+      }
+    }
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  &__name {
+    font-family: 'Medium', sans-serif;
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 24px;
+    color: $text;
+
+    @media screen and (max-width: 744px) {
+      font-size: 14px;
+      line-height: 16px;
+    }
+  }
+
+  &__soon {
+    max-width: 153px;
+    text-align: center;
+    font-size: 16px;
+    line-height: 20px;
+    padding: 0;
+    background-color: transparent;
+    color: $gray;
+
+    @media screen and (max-width: 744px) {
+      font-size: 14px;
+      line-height: 16px;
+    }
+  }
+}
+
+.engineering-project-roadmap {
+  background-color: $white;
+  border-radius: 20px;
+  padding: 40px;
+
+  @media screen and (max-width: 1280px) {
+    padding: 24px;
+  }
+
+  @media screen and (max-width: 820px) {
+    padding: 20px;
+  }
+
+  @media screen and (max-width: 700px) {
+    padding: 16px;
+  }
+
+  &__wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  &__menu {
+    &:not(:last-of-type) {
+      border-bottom: 1px solid $gray;
+      padding-bottom: 16px;
+    }
+  }
+
+  &__submenu {
+    margin: 16px 0;
+
+    @media screen and (max-width:744px) {
+      margin: 10px auto;
+    }
+  }
+}
+
+.engineering-project-roadmap-menu {
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    cursor: pointer;
+
+    @media (hover:hover) {
+      &:hover {
+        .engineering-project-roadmap-menu {
+          &__icon {
+            background-color: $main-light !important;
+          }
+
+          &__title {
+            color: $main-light !important;
+          }
+
+          &__arrow {
+            fill: $main-light !important;
+          }
+        }
+      }      
+    }
+  }
+
+  &__wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__icon {
+    width: 18px;
+    fill: white;
+    top:9px;
+    left: 6px;
+    z-index: 2;
+    width: 30px;
+    height: 30px;
+    padding: 6px;
+    border-radius: 50%;
+    background-color: $gray;
+    transition: 0.5s;
+
+    @media screen and (max-width: 820px) {
+      width: 24px;
+      height: 24px;
+    }
+  }
+
+  &__title {
+    font-family: 'Medium', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 16px;
+    transition: 0.5s;
+
+    @media screen and (max-width: 744px) {
+      font-size: 14px;
+      line-height: 16px;
+    }
+  }
+
+  &__arrow {
+    width: 10px;
+    fill: $icon;
+    transition: 0.5s;
+  }
+
+  &__body {
+    margin-left: 60px;
+  }
+
+  &[open] {
+    .engineering-project-roadmap-menu {
+      &__icon {
+        background-color: $main;
+      }
+
+      &__title {
+        color: $main;
+      }
+
+      &__arrow {
+        fill: $main;
+        transform: rotate(180deg);
+      }
+    }
+  }
+}
+
+.engineering-project-roadmap-submenu {
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    transition: 0.5s;
+    cursor: pointer;
+
+    @media (hover:hover) {
+      &:hover {
+        &>.engineering-project-roadmap-submenu {
+          &__title {
+            color: $main-light !important;
+          }
+
+          &__arrow {
+            fill: $main-light !important;
+          }
+        }
+      }      
+    }
+  }
+
+  &__title {
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 16px;
+  }
+
+  &__arrow {
+    width: 10px;
+    fill: $icon;
+  }
+
+  &__body {
+    margin-left: 16px;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 16px 0;
+    cursor: pointer;
+  }
+
+  &[open] {
+    &>.engineering-project-roadmap-submenu {
+      &__header {
+        &>.engineering-project-roadmap-submenu {
+          &__title {
+            color: $main;
+          }
+  
+          &__arrow {
+            fill: $main;
+            transform: rotate(180deg);
+          }
+        }
+      }
+    }
+  }
+}
+
+.engineering-project-roadmap-submenu-list {
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  &__icon {
+    height: 9px;
+    fill: $gray;
+
+    &--active {
+      fill: $main;
+    }
+  }
+
+  &__text {
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    text-decoration: underline;
+    opacity: 0.7;
+
+    &--active {
+      color: $main;
+      opacity: 1;
+    }
+  }
+}
+
+@media screen and (max-width: 744px) {
+  .engineering-project-step-main {
+    &__input {
+      font-size: 10px;
+      line-height: 12px;
+      padding: 13px 16px;
+      gap: 10px;
+
+      .input-item {
+        font-size: 12px;
+        line-height: 14px;
+      }
+    }
+  }
+}

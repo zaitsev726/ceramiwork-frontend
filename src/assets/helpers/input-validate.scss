@@ -1,0 +1,35 @@
+.tooltip {
+  position: absolute;
+  top: 115%;
+  right: -3%;
+  background-color: $disable;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid $text;
+  max-width: 344px;
+  z-index: 2;
+  background-color: $white;
+
+  &::after {
+    content: ' ';
+    position: absolute;
+    width: 17px;
+    height: 17px;
+    transform: rotate(-45deg);
+    top: -10px;
+    right: 5%;
+    border-radius: 0 5px 0 0;
+    border-top: 1px solid $text;
+    border-right: 1px solid $text;
+    background-color: $white;
+  }
+}
+
+.tooltip-error-icon {
+  position: absolute;
+  top: 50%;
+  right: 2%;
+  transform: translateY(-50%) rotate(45deg);
+  fill: $error;
+  cursor: pointer;
+}

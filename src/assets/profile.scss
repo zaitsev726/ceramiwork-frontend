@@ -1,0 +1,1774 @@
+// .profile {
+//   &-mobile {
+//     display: none !important;
+//   }
+
+//   &-dialog {
+//     &.p-dialog {
+//       border-radius: 20px;
+//       box-shadow: 0px 5px 5px rgba(0, 0, 0, 0.1);
+//     }
+//     .p-dialog-content {
+//       padding: 0;
+//       border-radius: 20px;
+//     }
+//   }
+
+//   &-header {
+//     &-pencil {
+//       cursor: pointer;
+//       -webkit-user-select: none;
+//       -moz-user-select: none;
+//       -ms-user-select: none;
+//       user-select: none;
+//     }
+//   }
+
+//   &-info {
+//     max-width: 640px;
+//     min-width: -webkit-min-content;
+//     min-width: -moz-min-content;
+//     min-width: min-content;
+//     &-validation-icon {
+//       position: absolute;
+//       top: 17%;
+//       left: 10px;
+//       cursor: pointer;
+//     }
+
+//     &-select {
+//       margin-top: 5px;
+//       border-radius: 10px;
+
+//       .p-highlight {
+//         background: rgba(137, 165, 30, 0.2);
+//       }
+
+//       .p-multiselect-close {
+//         display: none;
+//       }
+
+//       .p-multiselect-header {
+//         border-radius: 10px;
+//         background: none;
+//       }
+
+//       .p-multiselect-filter-container {
+//         input {
+//           box-shadow: none;
+//           &:hover {
+//             border: 1px solid $main;
+//           }
+//           &:focus {
+//             border: 1px solid $main;
+//           }
+//         }
+//       }
+
+//       .p-multiselect-items {
+//         .p-highlight {
+//           background: none;
+//         }
+//       }
+
+//       .p-focus {
+//         background: none;
+//       }
+
+//       .p-checkbox {
+//         .p-highlight {
+//           background: $main;
+//         }
+
+//         .p-checkbox-box {
+//           border-color: $main;
+//           background: none;
+//         }
+//       }
+//     }
+
+//     &-chip {
+//       display: flex;
+//       justify-content: space-between;
+//       align-items: center;
+//       gap: 15px;
+//       background: white;
+//       border: $text solid 1px;
+//       border-radius: 10px;
+//       padding: {
+//         top: 10px;
+//         bottom: 10px;
+//         right: 10px;
+//         left: 10px;
+//       }
+
+//       svg {
+//         fill: $icon;
+//         cursor: pointer;
+//         width: 25px;
+//         height: 25px;
+
+//         &:hover {
+//           fill: $main;
+//           transition: fill linear 100ms;
+//         }
+//       }
+//     }
+//   }
+
+//   &-form {
+//     &-label {
+//       &-email {
+//         width: 100%;
+//       }
+//     }
+//     &-input {
+//       &.p-inputtext {
+//         color: $text;
+//         font-size: 16px;
+//         &:enabled {
+//           box-shadow: none;
+//         }
+//         &:disabled {
+//           opacity: 1;
+//         }
+//       }
+//       font-size: 16px;
+//       &:disabled {
+//         color: $text;
+//       }
+//       &:focus {
+//         outline: none;
+//       }
+//       &-info {
+//         &.p-inputtext {
+//           color: $text;
+//           font-size: 16px;
+//           &:enabled {
+//             box-shadow: none;
+//           }
+//           &:disabled {
+//             opacity: 1;
+//           }
+//         }
+//         width: 100%;
+//         background: none;
+//         outline: none;
+//         font-size: 16px;
+//         border: {
+//           bottom: 2px solid $main;
+//           top: none;
+//           right: none;
+//           left: none;
+//         }
+//         padding: {
+//           top: 0;
+//           bottom: 5px;
+//           left: 5px;
+//           right: 5px;
+//         }
+
+//         &:disabled {
+//           background: none;
+//           outline: none;
+//           border: none;
+//           color: $text;
+//           padding: 0;
+//         }
+//       }
+//     }
+//   }
+
+//   &-valid-auth {
+//     border: 2px solid $main;
+//   }
+
+//   &-button {
+//     &-save {
+//       height: 56px;
+//       width: 165px;
+//     }
+//   }
+
+//   &-photo {
+//     border-radius: 20px;
+//     -o-object-fit: contain;
+//     object-fit: contain;
+//   }
+
+//   &-tabs {
+//     .p-tabview-panels {
+//       background: none;
+//       padding-left: 0;
+//     }
+
+//     .p-tabview-nav {
+//       background: none;
+//     }
+
+//     .p-tabview-nav-link {
+//       background: none;
+
+//       &:first-child {
+//         padding-left: 0;
+//         padding-right: 24px;
+//       }
+//     }
+
+//     &-header {
+//       &.p-tabview-selected {
+//         a {
+//           color: $main;
+//           border-color: $main;
+//         }
+//       }
+
+//       &__invalid {
+//         .p-tabview-nav-link {
+//           color: $warning;
+//           border-color: $warning;
+//         }
+//       }
+//     }
+//   }
+
+//   button {
+//     padding: 17px 40px;
+//   }
+// }
+
+
+.profile {
+  padding: 40px;
+
+  @media screen and (max-width: 744px) {
+    padding: 32px 16px;
+  }
+
+  @media screen and (max-width: 500px) {
+    padding: 20px 16px;
+  }
+
+  &__wrapper {
+    width: 100%;
+    max-width: 1840px;
+    margin: 0 auto; 
+  }
+
+  &__header {
+    margin-bottom: 40px;
+
+    @media screen and (max-width: 1280px) {
+      margin-bottom: 32px;
+    }
+
+    @media screen and (max-width: 500px) {
+      margin-bottom: 24px;
+    }
+  }
+
+  &__main {
+    margin-top: 40px;
+
+    @media screen and (max-width: 1280px) {
+      margin-top: 32px;
+    }
+
+    @media screen and (max-width: 500px) {
+      margin-top: 24px;
+    }
+  }
+
+  &__referal {
+    margin-top: 40px;
+
+    @media screen and (max-width: 1280px) {
+      margin-top: 32px;
+    }
+
+    @media screen and (max-width: 500px) {
+      margin-top: 24px;
+    }
+  }
+
+  &__buttons {
+    width: 100%;
+    margin-top: 40px;
+
+    @media screen and (max-width: 1280px) {
+      margin-top: 32px;
+    }
+
+    @media screen and (max-width: 500px) {
+      margin-top: 24px;
+    }
+  }
+
+  &__data {
+    width: 100%;
+    margin-bottom: 40px;
+
+    @media screen and (max-width: 1280px) {
+      margin-bottom: 32px;
+    }
+
+    @media screen and (max-width: 500px) {
+      margin-bottom: 24px;
+    }
+  }
+}
+
+.profile-main {
+  display: flex;
+  gap: 48px;
+  background-color: $white;
+  padding: 40px;
+  border-radius: 20px;
+
+  @media screen and (max-width: 1280px) {
+    gap: 32px;
+    padding: 24px;
+  }
+
+  @media screen and (max-width: 900px) {
+    gap: 24px;
+    padding: 20px;
+  }
+
+  @media screen and (max-width: 655px) {
+    flex-direction: column;
+  }
+
+  @media screen and (max-width: 500px) {
+    padding: 16px 8px;
+  }
+
+  &__photo {
+    width: 300px;
+    height: 300px;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+
+    @media screen and (max-width: 900px) {
+      width: 272px;
+      height: 272px;
+    }
+
+    @media screen and (max-width: 655px) {
+      width: 100%;
+      height: 80vw;
+      border-radius: 15px;
+    }
+
+    @media screen and (max-width: 320px) {
+      width: 272px;
+      height: 272px;
+    }
+  }
+
+  &__info {
+    width: 100%;
+    max-width: calc(100% - 348px);
+
+    @media screen and (max-width: 1280px) {
+      max-width: calc(100% - 332px);
+    }
+
+    @media screen and (max-width: 900px) {
+      max-width: calc(100% - 296px);
+    }
+
+    @media screen and (max-width: 655px) {
+      max-width: none;
+    }
+  }
+
+  &__input {
+    max-width: 460px;
+
+    @media screen and (max-width: 900px) {
+      max-width: none;
+    }
+  }
+}
+
+.profile-photo {
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+
+  @media screen and (max-width: 1280px) {
+    gap: 64px;
+  }
+
+  @media screen and (max-width: 900px) {
+    gap: 48px;
+  }
+
+  &__item {
+    display: flex;
+    gap: 24px;
+    width: 100%;
+    position: relative;
+
+    &:not(:last-child) {
+      &::before {
+        position: absolute;
+        content: '';
+        width: 100%;
+        bottom: -40px;
+        height: 1px;
+        background-color: $gray;
+
+        @media screen and (max-width: 1280px) {
+          bottom: -32px;
+        }
+      
+        @media screen and (max-width: 900px) {
+          bottom: -24px;
+        }
+      }
+    }
+    
+    @media screen and (max-width: 900px) {
+      justify-content: space-between;
+    }
+  }
+
+  &__text {
+    display: block;
+    font-family: 'Medium', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 16px;
+    width: 134px;
+
+    @media screen and (max-width: 500px) {
+      font-size: 10px;
+    }
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 16px;
+
+    &--active {
+      color: $main;
+      transition: 0.5s;
+      cursor: pointer;
+
+      @media (hover: hover) {
+        &:hover {
+          color: $main-light;
+        }
+      }
+    }
+
+    &--disabled {
+      color: $disable;
+      cursor: auto;
+    }
+
+    @media screen and (max-width: 500px) {
+      font-size: 14px;
+    }
+  }
+
+  &__icon {
+    width: 24px;
+    fill: $icon;
+    transition: 0.5s;
+    cursor: pointer;
+
+    @media (hover: hover) {
+      &:hover {
+        fill: $main-light;
+      }
+    }
+
+    @media screen and (max-width: 500px) {
+      width: 16px;
+    }
+  }
+}
+
+.profile-info-data {
+  display: flex;
+  flex-direction: column;
+
+  &__verification {
+    margin-bottom: 26px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+
+    @media screen and (max-width: 900px) {
+      justify-content: space-between;
+    }
+  }
+}
+
+.password-modal {
+  width: 95%;
+  max-width: 490px;
+  border-radius: 20px;
+
+  @media screen and (max-width: 500px) {
+    border-radius: 15px;
+  }
+
+  &>.p-dialog-header {
+    border-radius: 20px 20px 0 0;
+    padding: 32px 48px 0;
+    position: relative;
+
+    @media screen and (max-width: 500px) {
+      border-radius: 15px 15px 0 0;
+      padding: 32px 16px 0;
+    }
+
+    &>.p-dialog-header-icons {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+    }
+
+    &>.p-dialog-title {
+      font-family: 'Medium', sans-serif;
+      font-weight: 500;
+      font-size: 24px;
+      line-height: 24px;
+      text-align: center;
+
+      @media screen and (max-width: 500px) {
+        font-size: 20px;
+      }
+    }
+  }
+
+  &>.p-dialog-content {
+    padding: 32px 48px;
+    border-radius: 0 0 20px 20px;
+
+    @media screen and (max-width: 500px) {
+      padding: 24px 16px;
+      border-radius: 0 0 15px 15px;
+    }
+  }
+
+  &__wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+
+    @media screen and (max-width: 500px) {
+      gap: 24px;
+    }
+  }
+
+  &__button {
+    width: 100%;
+    border: 1px solid $main;
+    background-color: $main;
+    color: $white;
+    border-radius: 100px;
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 16px;
+    padding: 20px;
+    transition: 0.5s;
+    cursor: pointer;
+
+    @media (hover: hover) {
+      &:hover {
+        border: 1px solid $main-light;
+        background-color: $main-light;
+      }
+    }
+
+    &--disabled {
+      border: 1px solid $disable !important;
+      background-color: $white !important;
+      color: $disable !important;
+      cursor: default;
+
+      &:hover {
+        border: 1px solid $disable !important;
+        background-color: $white !important;
+        color: $disable !important;
+      }
+    }
+  }
+}
+
+.profile-dialog {
+  width: 95%;
+  max-width: 601px;
+  border-radius: 20px;
+
+  @media screen and (max-width: 500px) {
+    border-radius: 15px;
+  }
+  
+  &>.p-dialog-content {
+    padding: 32px 48px;
+    border-radius: 20px;
+
+    @media screen and (max-width: 500px) {
+      padding: 24px 16px;
+      border-radius: 15px;
+    }
+  }
+
+  &__wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+
+    @media screen and (max-width: 500px) {
+      gap: 24px;
+    }
+  }
+
+  &__buttons {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  &__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 180px;
+    border: 1px solid $main;
+    background-color: transparent;
+    color: $text;
+    border-radius: 100px;
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 16px;
+    padding: 20px;
+    transition: 0.5s;
+    cursor: pointer;
+
+    @media screen and (max-width: 500px) {
+      max-width: 140px;
+      height: 42px;
+    }
+
+    &--active {
+      color: $white;
+      background-color: $main;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: $white;
+        border: 1px solid $main-light;
+        background-color: $main-light;
+      }
+    }
+
+    &--disabled {
+      border: 1px solid $disable !important;
+      background-color: $white !important;
+      color: $disable !important;
+      cursor: default;
+
+      &:hover {
+        border: 1px solid $disable !important;
+        background-color: $white !important;
+        color: $disable !important;
+      }
+    }
+  }
+}
+
+.profile-info-cards {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+
+  @media screen and (max-width: 1279px) {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    border: 1px solid transparent;
+    gap: 16px;
+    width: 390px;
+    height: 84px;
+    padding: 22px 16px;
+    background-color: $white;
+    border-radius: 20px;
+    box-shadow: 0px 4px 6px 0px rgba(0, 0, 0, 0.1);
+    transition: 0.5s;
+    cursor: pointer;
+
+    @media (hover: hover) {
+      &:hover {
+        border: 1px solid $gray;
+
+        &>.profile-info-cards {
+          &__icon {
+            fill: $main-light;
+          }
+          
+          &__text {
+            color: $main-light;
+          }
+        }
+      }
+    }
+
+    @media screen and (max-width: 1279px) {
+      width: 100%;
+      max-width: 460px;
+    }
+
+    @media screen and (max-width: 900px) {
+      max-width: none;
+    }
+  }
+
+  &__icon {
+    width: 40px;
+    fill: $gray;
+    transition: 0.5s;
+  }
+
+  &__text {
+    font-family: 'Medium', sans-serif;
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 24px;
+    transition: 0.5s;
+    color: $text;
+
+    // @media screen and (max-width: 743px) {
+    //   max-width: 150px;
+    //   text-align: center;
+    // }
+
+    // @media screen and (max-width: 655px) {
+    //   max-width: 100%;
+    // }
+
+    // @media screen and (max-width: 445px) {
+    //   max-width: 150px;
+    // }
+  }
+}
+
+.profile-sine {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  &__item {
+    height: 32px;
+  }
+}
+
+.profile-sine-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 24px;
+  border: 1px solid $gray;
+  background-color: $white;
+  border-radius: 8px;
+
+  &--valid {
+    border: 1px solid $main;
+
+    & > .profile-sine-item {
+      &__check {
+        display: block;
+      }
+    }
+
+    & > .profile-sine-item-tooltip {
+      display: none;
+    }
+  }
+
+  &--error {
+    border: 1px solid $warning;
+
+    &:hover {
+      & > .profile-sine-item-tooltip {
+        display: block;
+      }
+    }
+  }
+
+  &__logo {
+    height: 13px;
+    width: auto;
+  }
+
+  &__check {
+    display: none;
+    height: 12px;
+    margin-left: 6px;
+    fill: $icon;
+  }
+}
+
+.profile-sine-item-tooltip {
+  position: absolute;
+  background-color: $white;
+  border: 1px solid $gray;
+  top: 120%;
+  right: 15%;
+  z-index: 2;
+  padding: 16px;
+  border-radius: 8px;
+  display: none;
+
+  &__wrapper {
+    position: relative;
+    width: -webkit-max-content;
+    width: -moz-max-content;
+    width: max-content;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 16px;
+    z-index: 1;
+
+    &::before {
+      position: absolute;
+      content: '';
+      width: 15px;
+      height: 15px;
+      background-color: $white;
+      top: -25px;
+      /* At the bottom of the tooltip */
+      right: 3%;
+      border-width: 1px;
+      border-style: solid;
+      border-color: $gray transparent transparent $gray;
+      transform: rotate(45deg);
+      z-index: -1;
+    }
+  }
+
+  &__text {
+    font-family: 'Regular';
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 12px;
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Regular';
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 20px;
+    color: $gray;
+    cursor: pointer;
+  }
+
+  &__icon {
+    width: 24px;
+    height: 24px;
+    fill: $gray;
+  }
+}
+
+.profile-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 32px;
+
+  @media screen and (max-width: 500px) {
+    flex-direction: column-reverse;
+    gap: 16px;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 196px;
+    height: 58px;
+    border: 1px solid $main;
+    border-radius: 100px;
+    background-color: $white;
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 16px;
+    transition: 0.5s;
+    cursor: pointer;
+
+    &--active {
+      background-color: $main;
+      color: $white;
+    }
+
+    &--disabled {
+      border: 1px solid $disable;
+      color: $disable;
+      background-color: $white;
+
+      @media (hover: hover) {
+        &:hover {
+          border: 1px solid $disable !important;
+          color: $disable !important;
+          background-color: $white !important;
+        }
+      }
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        border: 1px solid $main-light;
+        background-color: $main-light;
+        color: $white;
+      }
+    }
+
+    @media screen and (max-width: 500px) {
+      width: 100%;
+      height: 42px;
+      font-size: 14px;
+      line-height: 14px;
+    }
+  }
+}
+
+.profile-referal {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  &__wrapper {
+    width: 100%;
+    background-color: $white;
+    border-radius: 20px;
+    padding: 40px;
+
+    @media screen and (max-width: 1280px) {
+      padding: 24px;
+    }
+
+    @media screen and (max-width: 500px) {
+      padding: 16px 8px;
+      border-radius: 15px;
+    }
+  }
+
+  &__title {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0 16px;
+    font-family: 'Medium', sans-serif;
+    font-weight: 500;
+    font-size: 32px;
+    line-height: 40px;
+
+    @media screen and (max-width: 744px) {
+      font-size: 20px;
+      line-height: 24px;
+    }
+
+    &--percent {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid $text;
+      padding: 11px 19px 9px;
+      border-radius: 20px;
+      font-size: 24px;
+      line-height: 24px;
+
+      @media screen and (max-width: 744px) {
+        font-size: 20px;
+        line-height: 24px;
+      }
+    }
+  }
+
+  &__subtitle {
+    font-family: 'Medium', sans-serif;
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 24px;
+    margin-top: 16px;
+
+    @media screen and (max-width: 744px) {
+      font-size: 14px;
+      line-height: 20px;
+    }
+  }
+
+  &__info {
+    width: 225px;
+  }
+
+  &__data {
+    width: 100%;
+    max-width: 978px;
+    min-width: 610px;
+
+    @media screen and (max-width: 690px) {
+      min-width: auto;
+    }
+
+    &--bonus {
+      width: 1275px;
+      max-width: none;
+      min-width: auto;
+
+      @media screen and (max-width: 1500px) {
+        width: 100%;
+      }
+    }
+  }
+
+  &__modal {
+    width: 90%;
+    max-width: 500px;
+  }
+}
+
+.profile-referal-step {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+
+  @media screen and (max-width: 1500px) {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 24px;
+  }
+}
+
+.profile-referal-info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  &__namber {
+    font-family: 'Medium', sans-serif;
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  &__name {
+    font-family: 'Medium', sans-serif;
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 24px;
+    text-wrap: nowrap;
+  }
+}
+
+.profile-referal-data {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  &__block {
+    width: 100%;
+    height: 58px;
+
+    @media screen and (max-width: 1060px) {
+      border-radius: 12px;
+      height: auto;
+    }
+  }
+
+  &__text {
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 16px;
+    color: $gray;
+  }
+}
+
+.profile-referal-data-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  border: 1px solid $main;
+  border-radius: 100px;
+
+  @media screen and (max-width: 1060px) {
+    flex-direction: column;
+    border-radius: 15px;
+    gap: 10px;
+    padding: 16px 32px;
+  }
+
+  @media screen and (max-width: 500px) {
+    padding: 16px 8px;
+  }
+
+  &__link {
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 16px;
+    text-decoration: none;
+    color: $text;
+    cursor: pointer;
+
+    @media screen and (max-width: 1060px) {
+      padding-bottom: 10px;
+    }
+  }
+
+  &__item {
+    width: 25%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+
+    @media screen and (max-width: 1060px) {
+      width: 100%;
+    }
+
+    &:nth-child(2) {
+      width: 35%;
+
+      @media screen and (max-width: 1060px) {
+        width: 100%;
+      }
+    }
+  }
+
+  &__wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 100px;
+    height: 100%;
+  }
+
+  &__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 100px;
+    background-color: $main;
+    color: $white;
+    border: 1px solid $main;
+    width: 210px;
+    height: 100%;
+    padding: 27px;
+    margin-right: -16px;
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 16px;
+    transition: 0.5s;
+    cursor: pointer;
+
+    @media screen and (max-width: 1060px) {
+      width: 100%;
+      padding: 20px;
+      margin-right: auto;
+    }
+
+    @media screen and (max-width: 500px) {
+      padding: 12px;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: $main-light;
+        border: 1px solid $main-light;
+      }
+    }
+  }
+}
+
+.profile-referal-data-block-item {
+  position: relative;
+
+  &:not(:last-of-type) {
+    border-right: 1px solid $gray;
+
+    @media screen and (max-width: 1060px) {
+      border-right: none;
+      border-bottom: 1px solid $gray;
+      padding-bottom: 10px;
+    }
+  }
+
+  &__text {
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 16px;
+
+    &--main {
+      color: $main;
+    }
+  }
+}
+
+.profile-referal-modal {
+  
+  border-radius: 20px;
+
+  @media screen and (max-width: 500px) {
+    border-radius: 15px;
+  }
+
+  &>.p-dialog-header {
+    display: none;
+  }
+
+  &>.p-dialog-content {
+    border-radius: 20px;
+    padding: 32px 48px;
+
+    @media screen and (max-width: 500px) {
+      padding: 24px 16px;
+      border-radius: 15px;
+    }
+  }
+
+  &__wrapper {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 32px;
+
+    @media screen and (max-width: 500px) {
+      gap: 24px;
+    }
+  }
+
+  &__title {
+    font-family: 'Medium', sans-serif;
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 24px;
+
+    @media screen and (max-width: 500px) {
+      font-size: 20px;
+    }
+  }
+
+  &__main {
+    width: 100%;
+  }
+
+  &__buttons {
+    width: 100%;
+  }
+}
+
+.profile-referal-modal-main {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 16px;
+
+  &__text {
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 20px;
+
+    @media screen and (max-width: 500px) {
+      font-size: 14px;
+      line-height: 16px;
+    }
+  }
+
+  &__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid $main;
+    background-color: $white;
+    border-radius: 100px;
+    width: 100%;
+    padding: 13px;
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 14px;
+    transition: 0.5s;
+    cursor: pointer;
+
+    &--active {
+      background-color: $main;
+      color: $white;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: $main-light;
+        border: 1px solid $main-light;
+        color: $white;
+      }
+    }
+  }
+}
+
+.profile-referal-modal-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  &__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid $main;
+    background-color: $white;
+    border-radius: 100px;
+    width: 150px;
+    padding: 20px;
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 16px;
+    transition: 0.5s;
+    cursor: pointer;
+
+    @media screen and (max-width: 500px) {
+      width: 110px;
+      padding: 14px;
+      font-size: 12px;
+      line-height: 12px;
+    }
+
+    &--active {
+      background-color: $main;
+      color: $white;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: $main-light;
+        border: 1px solid $main-light;
+        color: $white;
+      }
+    }
+  }
+}
+
+.profile-data {
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+  background-color: $white;
+  padding: 40px;
+  border-radius: 20px;
+
+  @media screen and (max-width: 1280px) {
+    gap: 64px;
+    padding: 24px;
+  }
+
+  @media screen and (max-width: 900px) {
+    gap: 48px;
+    padding: 20px;
+  }
+
+  @media screen and (max-width: 500px) {
+    padding: 16px 8px;
+    border-radius: 15px;
+  }
+
+  &__title {
+    font-family: 'Medium', sans-serif;
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 24px;
+    margin-bottom: 24px;
+    width: 100%;
+  }
+
+  &__item {
+    position: relative;
+    width: 100%;
+
+    &:not(:last-of-type) {
+      &::before {
+        position: absolute;
+        content: '';
+        width: 100%;
+        height: 1px;
+        background-color: $gray;
+        bottom: -40px;
+
+        @media screen and (max-width: 1280px) {
+          bottom: -32px;
+        }
+
+        @media screen and (max-width: 900px) {
+          bottom: -24px;
+        }
+      }
+    }
+  }
+
+  &__buttons {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 32px;
+
+    @media screen and (max-width: 500px) {
+      flex-direction: column-reverse;
+      gap: 16px;
+    }
+  }
+
+  &__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 196px;
+    height: 58px;
+    border-radius: 100px;
+    border: 1px solid $main;
+    background-color: $white;
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 16px;
+    transition: 0.5s;
+    cursor: pointer;
+
+    @media screen and (max-width: 500px) {
+      width: 100%;
+      height: 42px;
+      font-size: 14px;
+    }
+
+    &--item {
+      width: 200px;
+      margin-left: auto;
+      margin-top: 40px;
+
+      @media screen and (max-width: 1280px) {
+        margin-top: 32px;
+
+        @media screen and (max-width: 500px) {
+          width: 100%;
+        }
+      }
+    }
+
+    &--active {
+      background-color: $main;
+      color: $white;
+    }
+
+    &--disabled {
+      cursor: default !important;
+      background-color: $white;
+      color: $disable;
+      border: 1px solid $disable;
+
+      &:hover {
+        background-color: $white !important;
+        color: $disable !important;
+        border: 1px solid $disable !important;
+      }
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        border: 1px solid $main-light;
+        background-color: $main-light;
+        color: $white;
+      }
+    }
+  }
+}
+
+.profile-data-region{
+  &__input {
+    width: 100%;
+    max-width: 428px;
+  }
+
+  &__wrapper {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  &__name {
+    font-family: 'Medium', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 20px;
+    margin-right: 14px;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    border: 1px solid $icon;
+    border-radius: 8px;
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 12px;  
+    line-height: 12px;
+
+    &--more {
+      border: 1px solid $main;
+      color: $main;
+      transition: 0.5s;
+      cursor: pointer;
+
+      @media (hover: hover) {
+        &:hover {
+          border: 1px solid $main-light;
+          color: $main-light;
+        }
+      }
+    }
+  }
+}
+
+.profile-details {
+  &__wrapper {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-gap: 16px;
+
+    @media screen and (max-width: 1600px) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @media screen and (max-width: 1280px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media screen and (max-width: 600px) {
+      grid-template-columns: repeat(1, 1fr);
+    }
+  }
+}
+
+.profile-bank {
+  &__wrapper {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-gap: 16px;
+
+    @media screen and (max-width: 600px) {
+      grid-template-columns: repeat(1, 1fr);
+    }
+  }
+
+  &__input {
+    &--big {
+      grid-area: 1 / 1 / 2 / 3;
+
+      @media screen and (max-width: 600px) {
+        grid-area: 1 / 1 / 1 / 1;
+      }
+    }
+  }
+}
+
+
+
+// костыли потом поправить
+// .profile-slider {
+//   padding: 40px 0;
+//   display: flex;
+//   align-items: stretch;
+//   justify-content: space-between;
+//   gap: 20px;
+//   width: 100%;
+//   max-width: 1840px;
+//   margin: 0 auto;
+
+//   @media screen and (max-width: 1919px) {
+//     max-width: 1600px;
+//   }
+
+//   @media screen and (max-width: 1678px) {
+//     max-width: 1200px;
+//   }
+
+//   @media screen and (max-width: 1279px) {
+//     max-width: 930px;
+//   }
+
+//   @media screen and (max-width: 1049px) {
+//     max-width: 700px;
+//   }
+
+//   @media screen and (max-width: 780px) {
+//     display: none;
+//   }
+
+//   &__item {
+//     position: relative;
+//     width: 100%;
+//     height: 150px;
+//     background-color: $white;
+//     border-radius: 20px;
+//     cursor: pointer;
+//   }
+// }
+
+// .profile-slider-item {
+//   padding: 10px 13px;
+
+//   &__img {
+//     position: absolute;
+//     width: 123px;
+//     height: 116px;
+//     right: 20px;
+//     bottom: 0;
+
+//     path {
+//       stroke: $bacground;
+//     }
+
+//     &--active {
+//       path {
+//         stroke: $main;
+//       }
+//     }
+
+//     &--referal {
+//       path {
+//         &:not(:nth-last-child(2)) {
+//           fill: $main;
+//         }
+//       }
+//     }
+//   }
+
+//   &__text {
+//     font-family: 'SemiBold';
+//     font-weight: 600;
+//     font-size: 20px;
+//     line-height: 18px;
+//     color: $main;
+//   }
+// }
+
+// @media screen and (max-width: $mdBreakpoint) {
+//   .profile {
+//     &-desktop {
+//       display: none !important;
+//     }
+
+//     &-mobile {
+//       display: block !important;
+//     }
+//   }
+// }
+
+// .profile-button {
+//   &__edit {
+//     margin-top: 24px;
+//     border-radius: 100px;
+//     padding: 17px 83px;
+//     width: -webkit-max-content;
+//     width: -moz-max-content;
+//     width: max-content;
+//     font-family: 'Regular';
+//     font-size: 16px;
+//     line-height: 24px;
+//     background-color: $main;
+//     color: $white;
+//     cursor: pointer;
+//   }
+// }
+
+// .p-multiselect-panel .p-multiselect-header {
+//   padding: 0.5rem 1rem;
+//   .p-multiselect-filter-container .p-inputtext {
+//     padding-right: 1.5rem;
+//   }
+// }
+
+// .p-inputtext {
+//   padding: 0.5rem 0.5rem;
+// }
+
+// .p-multiselect-filter-icon {
+//   margin-top: -0.5rem;
+// }
+
+// .p-multiselect .p-multiselect-label {
+//   padding: 0.5rem 0.5rem;
+// }
+
+// .p-multiselect-panel .p-multiselect-items {
+//   padding: 0.5rem 0;
+// }
+
+// .p-multiselect-panel .p-multiselect-items .p-multiselect-item {
+//   padding: 0.5rem 1rem;
+
+//   .p-checkbox {
+//     margin-right: 0.5rem;
+//   }
+// }
+
+// .profile-info-select .p-checkbox .p-checkbox-box {
+//   &[data-p-highlight='true'] {
+//     background-color: $main;
+//   }
+// }
+
+

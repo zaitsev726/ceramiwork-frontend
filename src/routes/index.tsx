@@ -1,0 +1,1 @@
+export { routesPath } from './routesPath';

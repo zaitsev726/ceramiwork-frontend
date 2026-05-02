@@ -1,0 +1,169 @@
+.tab-bar {
+  display: block;
+  position: fixed;
+  z-index: 99;
+  bottom: 0;
+  left: 0;
+  right: 0;
+
+  &__wrapper {
+    padding: 18px 0 43px;
+    background-color: $white;
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0px -4px 6px 0px rgba(0, 0, 0, 0.1);
+  }
+
+  &__list {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 80%;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  @media screen and (min-width: 976px) {
+    display: none;
+  }
+}
+
+.tab-bar-list {
+  &__item {
+    display: flex;
+    position: relative;
+    align-items: center;
+    justify-content: space-between;
+    flex-direction: column;
+    gap: 3px;
+    font-family: 'Regular';
+    font-weight: 400;
+    font-size: 10px;
+    line-height: 12px;
+    text-decoration: none;
+    color: $text;
+    cursor: pointer;
+
+    &--active {
+      color: $main;
+    }
+  }
+
+  &__icon {
+    width: 24px;
+    height: 26px;
+
+    &--active {
+      & path {
+        fill: $main;
+      }
+    }
+  }
+}
+
+.tab-bar-menu {
+  position: fixed;
+  z-index: -1;
+  top: -1000px;
+  bottom: -1000px;
+  right: 0;
+  width: 350px;
+  background-color: $white;
+  box-shadow: 0px -4px 6px 0px rgba(0, 0, 0, 0.1);
+  opacity: 0;
+  visibility: hidden;
+  transition: 2s;
+
+  &--open {
+    top: 0;
+    bottom: 90px;
+    right: 0;
+    opacity: 1;
+    visibility: visible;
+    transition: 1s;
+
+    @media screen and (max-width: 500px) {
+      width: 100%;
+      left: 0;
+    }
+  }
+
+  &__wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 48px 20px 34px 20px;
+  }
+
+  &__close {
+    position: absolute;
+    right: 16px;
+    top: 16px;
+    transform: rotate(45deg);
+    cursor: pointer;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    height: 100%;
+    overflow: auto;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'SemiBold';
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 20px;
+    text-decoration: none;
+    color: $text;
+    cursor: pointer;
+
+    &--support {
+      margin-top: auto;
+    }
+  }
+
+  &__icon {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.tab-bar-menu-list {
+  &__body {
+    margin-top: 10px;
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+
+    &--visible {
+      display: flex;
+    }
+  }
+
+  &__item {
+    font-family: 'Regular';
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    cursor: pointer;
+
+    a {
+      text-decoration: none;
+      color: $text;
+    }
+  }
+
+  &__arrow {
+    transform: rotate(180deg);
+    &--active {
+      transform: rotate(0deg);
+    }
+  }
+}

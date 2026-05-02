@@ -1,0 +1,420 @@
+//* {
+//  box-sizing: border-box;
+//  list-style: none;
+//  margin: 0;
+//  padding: 0;
+//
+//  /* width */
+//  ::-webkit-scrollbar {
+//    width: 8px;
+//  }
+//
+//  /* Track */
+//  ::-webkit-scrollbar-track {
+//    background: transparent;
+//  }
+//
+//  /* Handle */
+//  ::-webkit-scrollbar-thumb {
+//    border-radius: 8px;
+//    background: $gray;
+//  }
+//
+//  /* Handle on hover */
+//  ::-webkit-scrollbar-thumb:hover {
+//    background: $gray;
+//  }
+//
+//  .font-custom-green {
+//    color: $main;
+//  }
+//
+//  ::selection {
+//    background: $hover;
+//  }
+//
+//  ::-moz-selection {
+//    background: $hover;
+//  }
+//}
+//
+//body {
+//  scrollbar-gutter: stable;
+//
+//  /* Handle */
+//  &::-webkit-scrollbar-thumb {
+//    background: $main;
+//  }
+//
+//  /* Handle on hover */
+//  &::-webkit-scrollbar-thumb:hover {
+//    background: $main-light;
+//  }
+//}
+//
+//.hidden {
+//  display: none;
+//  opacity: 0;
+//  visibility: hidden;
+//}
+//
+//.input {
+//  &--new {
+//    box-shadow: 0px 5px 5px rgba(0, 0, 0, 0.1);
+//    border-radius: 10px;
+//    border: none;
+//    padding: 0;
+//
+//    & .p-dropdown-trigger {
+//      &[aria-expanded='true'] {
+//        transform: rotate(180deg);
+//      }
+//    }
+//  }
+//}
+//
+//.select {
+//  display: flex;
+//  flex-direction: column;
+//  box-shadow: 0px 5px 5px rgba(0, 0, 0, 0.1);
+//  border-radius: 10px;
+//
+//  &__header {
+//    padding: 21px 16px;
+//    border: none;
+//    border-radius: 10px;
+//    color: #353535;
+//    display: flex;
+//    align-items: center;
+//    justify-content: space-between;
+//    cursor: pointer;
+//
+//    &--active {
+//      border-radius: 10px 10px 0 0;
+//
+//      .select__icon {
+//        transform: rotate(0deg);
+//      }
+//    }
+//  }
+//
+//  &__body {
+//    display: none;
+//
+//    &--visible {
+//      display: block;
+//    }
+//  }
+//
+//  &__icon {
+//    width: 10px;
+//    height: 6px;
+//    position: relative;
+//    transform: rotate(180deg);
+//
+//    & svg {
+//      position: absolute;
+//      width: 100%;
+//      height: 100%;
+//    }
+//  }
+//
+//  &__item {
+//    padding: 20px 16px;
+//    border-top: 1px solid #bcbfbe;
+//    cursor: pointer;
+//
+//    &:hover {
+//      background-color: #f4fade;
+//    }
+//
+//    &:last-child {
+//      border-radius: 0 0 10px 10px;
+//    }
+//  }
+//}
+//
+//.checkbox-select-item {
+//  display: flex;
+//  align-items: center;
+//  gap: 14px;
+//
+//  &__icon {
+//    width: 20px;
+//    height: 20px;
+//    border-radius: 4px;
+//    border: 1px solid #bcbfbe;
+//
+//    &--active {
+//      display: flex;
+//      align-items: center;
+//      justify-content: center;
+//      background-color: #89a51e;
+//
+//      & svg {
+//        & > path {
+//          fill: $white;
+//        }
+//      }
+//    }
+//  }
+//}
+//
+//.main {
+//  position: relative;
+//
+//  & > .overlay {
+//    display: none;
+//    position: absolute;
+//    top: -200px;
+//    right: 0;
+//    bottom: -200px;
+//    left: 0;
+//    background-color: rgba(0, 0, 0, 0.5);
+//    z-index: 10;
+//
+//    // &--active {
+//    //   display: block;
+//    // }
+//  }
+//}
+//
+//.button-back {
+//  display: flex;
+//  align-items: center;
+//  gap: 5px;
+//  font-family: 'Regular';
+//  font-weight: 400;
+//  font-size: 14px;
+//  line-height: 16px;
+//  border: none;
+//  background: transparent;
+//  margin-bottom: 40px;
+//  cursor: pointer;
+//
+//  @media screen and (max-width: 1280px) {
+//    margin-bottom: 32px;
+//  }
+//
+//  @media screen and (max-width: 500px) {
+//    margin-bottom: 24px;
+//  }
+//
+//  @media (hover: hover) {
+//    &:hover {
+//      opacity: 0.6;
+//    }
+//  }
+//
+//  &__icon {
+//    height: 16px;
+//    margin-top: -2px;
+//    fill: $icon;
+//  }
+//}
+//
+//.title {
+//  font-family: 'Medium', sans-serif;
+//  font-weight: 500;
+//  font-size: 32px;
+//  line-height: 40px;
+//
+//  @media screen and (max-width: 744px) {
+//    font-size: 20px;
+//    line-height: 24px;
+//  }
+//}
+//
+//.swiper {
+//  height: 172px;
+//
+//  &:hover {
+//    & > .swiper-horizontal > .swiper-scrollbar,
+//    .swiper-scrollbar.swiper-scrollbar-horizontal {
+//      opacity: 1 !important;
+//    }
+//  }
+//
+//  & .swiper-wrapper {
+//    -webkit-animation-duration: 1.5s;
+//    animation-duration: 1.5s;
+//    -webkit-animation-name: swiper-hover;
+//    animation-name: swiper-hover;
+//  }
+//}
+//
+//.swiper-slide {
+//  background-color: $white;
+//  border-radius: 20px;
+//  padding: 20px 24px;
+//  position: relative;
+//
+//  @media screen and (max-width: 1280px) {
+//    padding: 8px 16px;
+//  }
+//
+//  &:not(.slide-selected) {
+//    @media (hover: hover) {
+//      &:hover {
+//        cursor: pointer;
+//
+//        .slide-text {
+//          &__name {
+//            color: $main-light;
+//          }
+//          &__soon {
+//            background-color: $main-light;
+//          }
+//        }
+//        .slide-img {
+//          path {
+//            stroke: $completed;
+//          }
+//        }
+//      }
+//    }
+//  }
+//}
+//
+//.slide-text {
+//  display: flex;
+//  align-items: start;
+//  gap: 8px;
+//
+//  &__name {
+//    font-family: 'SemiBold';
+//    font-weight: 600;
+//    font-size: 20px;
+//    line-height: 18px;
+//    color: $main;
+//
+//    @media screen and (max-width: 1280px) {
+//      font-family: 'Medium';
+//      font-weight: 500;
+//      font-size: 16px;
+//      line-height: 20px;
+//    }
+//  }
+//
+//  &__soon {
+//    display: block;
+//    padding: 4px;
+//    border-radius: 5px;
+//    background-color: $main;
+//    font-family: 'Regular';
+//    font-weight: 400;
+//    font-size: 10px;
+//    line-height: 10px;
+//    color: $white;
+//  }
+//}
+//
+//.slide-img {
+//  position: absolute;
+//  right: 0;
+//  bottom: 0;
+//
+//  path {
+//    stroke: $bacground;
+//  }
+//
+//  &--active {
+//    path {
+//      stroke: $main;
+//    }
+//  }
+//}
+//
+//@-webkit-keyframes swiper-hover {
+//  0% {
+//    transform: translate3d(0px, 0px, 0px);
+//  }
+//  50% {
+//    transform: translate3d(-50px, 0px, 0px);
+//  }
+//  100% {
+//    transform: translate3d(0px, 0px, 0px);
+//  }
+//}
+//
+//@keyframes swiper-hover {
+//  0% {
+//    transform: translate3d(0px, 0px, 0px);
+//  }
+//  50% {
+//    transform: translate3d(-50px, 0px, 0px);
+//  }
+//  100% {
+//    transform: translate3d(0px, 0px, 0px);
+//  }
+//}
+//
+//// костыль дропдауна, именить на ручной
+//
+//.p-dropdown-panel {
+//  font-family: 'Regular', sans-serif;
+//  font-weight: 400;
+//
+//  .p-dropdown-items {
+//    padding: 0.5rem 0;
+//
+//    .p-dropdown-item {
+//      padding: 0.5rem 1rem;
+//    }
+//  }
+//}
+//
+//.p-dialog {
+//  & .p-dialog-content {
+//    padding: 0 1.5rem 2rem 1.5rem;
+//  }
+//  & .p-dialog-header {
+//    padding: 1.5rem;
+//  }
+//}
+//
+//.p-tooltip.p-tooltip-top, .p-tooltip.p-tooltip-bottom {
+//  padding: 0.25em 0.5rem;
+//}
+//
+//.p-dialog-header-icon {
+//  &:enabled {
+//    &:hover {
+//      background: transparent;
+//    }
+//  }
+//}
+//
+//.p-inputtext {
+//  font-family: 'Regular', sans-serif;
+//  font-weight: 400;
+//}
+//
+//// Шаблоны:
+//
+//.page {
+//  padding: 40px;
+//
+//  @media screen and (max-width: 744px) {
+//    padding: 20px 16px;
+//  }
+//
+//  &__wrapper {
+//    width: 100%;
+//    max-width: 1840px;
+//    margin: 0 auto;
+//  }
+//
+//  &__header {
+//    margin-bottom: 40px;
+//
+//    @media screen and (max-width: 1280px) {
+//      margin-bottom: 32px;
+//    }
+//
+//    @media screen and (max-width: 500px) {
+//      margin-bottom: 24px;
+//    }
+//  }
+//
+//}

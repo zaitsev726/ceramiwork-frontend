@@ -1,0 +1,254 @@
+.building-cetegory {
+  padding-top: 40px;
+  background-color: $white;
+  border-radius: 20px;
+
+  &__header {
+    margin-bottom: 40px;
+  }
+}
+
+.building-cetegory-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  &__title {
+    font-family: 'Medium';
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 24px;
+  }
+
+  &__form {
+    width: 45%;
+    max-width: 700px;
+
+    @media screen and (max-width: 1280px) {
+      max-width: 400px;
+    }
+  }
+}
+
+.building-cetegory-header-form {
+  position: relative;
+
+  &__search {
+    display: block;
+    padding: 16px;
+    width: 100%;
+    border: 1px solid transparent;
+
+    &:hover {
+      border: 1px solid $gray;
+    }
+
+    &::-webkit-input-placeholder {
+      color: $gray;
+    }
+
+    &::-moz-placeholder {
+      color: $gray;
+    }
+
+    &:-ms-input-placeholder {
+      color: $gray;
+    }
+
+    &::-ms-input-placeholder {
+      color: $gray;
+    }
+
+    &::placeholder {
+      color: $gray;
+    }
+  }
+
+  &__lable {
+    position: absolute;
+    top: 50%;
+    right: 16px;
+    transform: translateY(-50%);
+  }
+
+  &__icon {
+    & > path {
+      fill: $gray;
+    }
+  }
+}
+
+.building-cetegory-main {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+
+  &__title {
+    font-family: 'Medium';
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 24px;
+  }
+
+  &__form  {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 40px;
+  }
+
+  &__list {
+    width: 100%;
+  }
+}
+
+.building-cetegory-main-list {
+  border-radius: 20px;
+  box-shadow: 0px 4px 6px 0px rgba(0, 0, 0, 0.1);
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 24px;
+  }
+
+  &__title {
+    font-family: 'Medium';
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 20px;
+  }
+
+  &__icon {
+    width: 24px;
+    height: 24px;
+    fill: $icon;
+    transition: 0.5s;
+
+    &--active {
+      transform: rotate(180deg);
+    }
+  }
+
+  &__wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 40px;
+  }
+
+  &__button {
+    display: block;
+    padding: 18px 40px;
+    border: 1px solid $main;
+    background-color: $main;
+    color: $white;
+    font-family: 'Regular';
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 16px;
+    border-radius: 100px;
+    margin-left: auto;
+    margin-top: 40px;
+
+    &--disable {
+      border: 1px solid $gray;
+      color: $gray;
+      background-color: $white;
+    }
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-direction: row-reverse;
+    width: 320px;
+
+    & > .input-container {
+      width: -webkit-max-content;
+      width: -moz-max-content;
+      width: max-content;
+    }
+  }
+}
+
+.building-cetegory-list-item {
+  &__wrapper {
+    display: flex;
+    align-items: center;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    box-shadow: none;
+    gap: 14px;
+    padding: 0;
+    cursor: pointer;
+    font-family: 'Regular';
+    font-weight: 400;
+
+    &--checkbox {
+      font-size: 16px;
+      line-height: 20px;
+      width: 100%;
+      max-width: 45%;
+
+      & > .input-container {
+        width: 20px;
+
+        & > .input-validation-icon {
+          display: none;
+        }
+      }
+    }
+
+    &--quantity {
+      font-size: 14px;
+      line-height: 16px;
+
+      &:hover {
+        border: 1px solid transparent;
+      }
+    }
+
+    &--error {
+      border: none !important;
+
+      & > .input-container {
+        & > .building-cetegory-list-item {
+          &__input {
+            &--quantity {
+              padding-right: 40px;
+              border: 1px solid $warning;
+            }
+          }
+        }
+      }
+    }
+
+    &--valid {
+      border: none !important;
+
+      & > .input-container {
+        & > .building-cetegory-list-item {
+          &__input {
+            &--quantity {
+              padding-right: 40px;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  &__input {
+    width: 200px;
+
+    &--quantity {
+      padding: 8px 16px;
+      border: 1px solid $main;
+      border-radius: 10px;
+    }
+  }
+}

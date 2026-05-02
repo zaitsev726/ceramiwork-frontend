@@ -1,0 +1,101 @@
+@import 'helpers/index';
+
+@import 'header/header';
+@import 'footer/footer';
+@import 'footer/tab-bar';
+@import 'auth';
+@import 'orders/orders';
+@import 'order';
+@import 'toogler';
+@import 'profile';
+@import 'cart';
+@import 'input';
+@import 'button';
+@import 'referral';
+@import 'partners';
+@import 'users';
+@import 'user';
+@import 'offers';
+@import 'offer';
+@import 'not-found';
+@import 'notifications';
+@import 'category';
+@import 'nomenclature';
+@import 'documents/documents';
+@import 'projects';
+@import 'project';
+@import 'village/village';
+@import 'terms/terms';
+@import 'warehouses/index';
+@import 'building-structures/building-structures';
+@import 'building-structures/typical-nodes';
+@import 'building-structures/building-cetegory';
+@import 'modal/modal';
+@import 'sign/documents-sign';
+@import 'tenders/request';
+@import 'tender/index';
+@import 'spinner/spinner';
+@import 'engineering-projects/engineering-projects';
+@import 'engineering-project/index';
+
+html {
+  font-family: 'Regular';
+  font-weight: 400;
+  background-color: $bacground;
+  margin: 0;
+  position: relative;
+  min-height: 100vh;
+  color: $text;
+}
+
+body {
+  background-color: $bacground;
+  margin: 0;
+  position: relative;
+  min-height: 100vh;
+
+  .main-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+
+    .main {
+      flex: 1;
+      min-height: 90vh;
+    }
+  }
+
+  input:focus {
+    outline: none;
+  }
+
+  button:focus {
+    box-shadow: none;
+  }
+
+  input::-webkit-outer-spin-button,
+  input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type='number'] {
+    -moz-appearance: textfield;
+  }
+
+  .p-highlight {
+    //color: #f4fade;
+    // color: #a8ca26;
+  }
+
+  .p-datepicker table td > span.p-highlight {
+    background: #f4fade;
+  }
+
+  .p-calendar {
+    input {
+      border: 0;
+      outline: 0;
+    }
+  }
+}

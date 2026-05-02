@@ -1,0 +1,53 @@
+name: Docker Image CI
+
+on:
+  push:
+    branches: [ "develop", "main" ]
+  workflow_dispatch:
+
+env:
+  ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION: true
+  # Version should be less than 2.23.0 until Yandex will support change in checksum algorithm in S3 client
+  # https://github.com/aws/aws-sdk-go-v2/blob/release-2025-01-15/service/s3/CHANGELOG.md#v1730-2025-01-15
+  # Version should be compatible with Alpine version in container.image - https://pkgs.alpinelinux.org/packages?name=aws-cli&branch=v3.20
+  AWS_CLI_VERSION: 2.15.57-r0
+
+jobs:
+  build-deploy-frontend:
+    runs-on: yc-github-runner
+    container:
+      image: node:22-alpine3.20
+      env:
+        NODE_OPTIONS: --max_old_space_size=4096
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@v4
+
+      - name: Set API_BASE_URL based on environment
+        run: |
+          if [ "${{ github.ref }}" == "refs/heads/main" ]; then
+            API_BASE_URL="${{ vars.PRO_API_BASE_URL }}"
+          elif [ "${{ github.ref }}" == "refs/heads/stage" ]; then
+            API_BASE_URL="${{ vars.STAGE_API_BASE_URL }}"
+          else
+            API_BASE_URL="${{ vars.DEV_API_BASE_URL }}"
+          fi
+
+          sed -i "s|export const API_BASE_URL = .*|export const API_BASE_URL = '$API_BASE_URL';|" src/config.js
+
+      - name: Build frontend
+        run: |
+          yarn install
+          yarn build
+
+      - name: Install AWS CLI
+        run: |
+          apk add --no-cache aws-cli=${{ env.AWS_CLI_VERSION }}
+
+      - name: Deploy frontend to s3
+        env:
+          BUCKET_NAME: ${{ github.ref == 'refs/heads/main' && vars.PRO_YC_BUCKET_NAME || github.ref == 'refs/heads/stage' && vars.STAGE_YC_BUCKET_NAME || vars.DEV_YC_BUCKET_NAME }}
+        run: |
+          AWS_ACCESS_KEY_ID=${{ github.ref == 'refs/heads/main' && secrets.PRO_YC_ACCESS_KEY_ID || github.ref == 'refs/heads/stage' && secrets.STAGE_YC_ACCESS_KEY_ID || secrets.DEV_YC_ACCESS_KEY_ID }} \
+          AWS_SECRET_ACCESS_KEY=${{ github.ref == 'refs/heads/main' && secrets.PRO_YC_SECRET_ACCESS_KEY || github.ref == 'refs/heads/stage' && secrets.STAGE_YC_SECRET_ACCESS_KEY || secrets.DEV_YC_SECRET_ACCESS_KEY }} \
+          aws s3 sync ./build/ s3://$BUCKET_NAME/ --delete --region ru-central1 --endpoint-url https://storage.yandexcloud.net

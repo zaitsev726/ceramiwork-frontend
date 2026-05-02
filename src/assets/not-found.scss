@@ -1,0 +1,102 @@
+.not-found {
+  text-align: center;
+
+  &--title {
+    font-size: 32px;
+    font-family: 'SemiBold';
+  }
+
+  &--img {
+    margin-top: 27px;
+  }
+
+  &--description {
+    margin-top: 40px;
+    font-size: 16px;
+    font-family: 'Regular';
+
+    div {
+      max-width: 428px;
+    }
+  }
+
+  &--btn {
+    margin-top: 40px;
+    button {
+      @include standart-button(314px, 56px);
+      cursor: pointer;
+      font-size: 14px;
+      font-family: 'Regular';
+    }
+  }
+}
+
+.not-found {
+  position: relative;
+  padding: 40px;
+  height: 100%;
+
+  @media screen and (max-width: 500px) {
+    padding: 16px 8px;
+  }
+
+  &__wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    gap: 32px;
+
+    @media screen and (max-width: 500px) {
+      gap: 24px;
+    }
+  }
+
+  &__title {
+    font-family: 'Medium', sans-serif;
+    font-weight: 500;
+    font-size: 32px;
+    line-height: 40px;
+  }
+
+  &__img {
+    width: 428px;
+
+    @media screen and (max-width: 500px) {
+      width: 100%;
+    }
+  }
+
+  &__text {
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 20px;
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: $main;
+    color: $white;
+    border-radius: 100px;
+    width: 100%;
+    max-width: 314px;
+    padding: 21px;
+    text-decoration: none;
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 16px;
+    transition: 0.5s;
+    cursor: pointer;
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: $main-light;
+      }
+    }
+  }
+}

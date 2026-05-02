@@ -1,0 +1,899 @@
+// .user {
+//   &-card {
+//     background-color: $white;
+//     border-radius: 20px;
+//     margin: 40px;
+//     padding: 24px;
+//     &--info {
+//       height: 224px;
+//       &_photo {
+//         width: 180px;
+//         height: 100%;
+//         img {
+//           height: 100%;
+//         }
+//       }
+//       &_fields {
+//         margin-left: 19px;
+//         &-item {
+//           span {
+//             display: block;
+//           }
+
+//           span:nth-child(1) {
+//             font-size: 14px;
+//             font-family: 'Regular';
+//           }
+
+//           span:nth-child(2) {
+//             margin-top: 8px;
+//           }
+//         }
+//       }
+//     }
+
+//     &--orders {
+//       button {
+//         @include standart-button(132px, 56px);
+//         cursor: pointer;
+//         font-size: 16px;
+//         font-family: 'Regular';
+//       }
+//     }
+
+//     &--role {
+//       margin-top: 20px;
+//       button {
+//         @include standart-button(180px, 40px);
+//         cursor: pointer;
+//         background-color: $white;
+//         color: $text;
+//         border: 1px solid $main;
+//         font-size: 16px;
+//         font-family: 'Regular';
+//       }
+//     }
+
+//     &--referal {
+//       margin-top: 20px;
+//       &_link {
+//         margin-left: 24px;
+//         height: 37px;
+//         border-radius: 20px;
+//         box-shadow: 0px 4px 6px 0px rgba(0, 0, 0, 0.1);
+//         border: none;
+//         text-align: center;
+//       }
+//     }
+
+//     &--table {
+//       margin-top: 16px;
+//       .p-datatable-wrapper {
+//         border-radius: 20px;
+//       }
+
+//       .p-datatable {
+//         width: 100%;
+//       }
+
+//       .p-datatable {
+//         .p-datatable-header {
+//           border-radius: 20px, 20px, 0px, 0px;
+//           background-color: $bacground;
+//         }
+//         .p-column-title {
+//           font-size: 14px;
+//           font-family: 'Regular';
+//         }
+
+//         .p-datatable-footer {
+//           background-color: $white;
+//           border-radius: 0 0 20px 20px;
+//           padding: 1rem 1rem;
+//         }
+//       }
+
+//       &-footer {
+//         border-radius: 20px;
+//         font-size: 16px;
+//         color: $text;
+//         font-family: 'Regular';
+
+//         &-item_amount {
+//           margin-left: 20px;
+//           font-size: 24px;
+//           color: $main;
+//         }
+//       }
+
+//       &-link {
+//         text-align: right;
+//         button {
+//           @include standart-button(90px, 40px);
+//           cursor: pointer;
+//           background-color: $white;
+//           color: $text;
+//           border: 1px solid $main;
+//           font-size: 14px;
+//           font-family: 'Regular';
+//         }
+//       }
+
+//       & .p-datatable .p-datatable-thead > tr > th,
+//       td {
+//         padding: 1rem 1rem;
+//       }
+//     }
+//   }
+// }
+
+.user-card {
+  padding: 40px;
+
+  @media screen and (max-width: 744px) {
+    padding: 32px 16px;
+  }
+
+  @media screen and (max-width: 500px) {
+    padding: 20px 16px;
+  }
+
+  &__wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    width: 100%;
+    max-width: 1840px;
+    margin: 0 auto;
+
+    @media screen and (max-width: 1280px) {
+      gap: 32px;
+    }
+
+    @media screen and (max-width: 500px) {
+      gap: 24px;
+    }
+  }
+
+  &__toggle {
+    width: 500px;
+    height: 42px;
+    border: 1px solid $main;
+    border-radius: 100px;
+
+    @media screen and (max-width: 744px) {
+      width: 100%;
+    }
+  }
+}
+
+.user-card-main {
+  display: flex;
+  gap: 48px;
+  background-color: $white;
+  padding: 40px;
+  border-radius: 20px;
+
+  @media screen and (max-width: 1280px) {
+    gap: 32px;
+    padding: 24px;
+  }
+
+  @media screen and (max-width: 900px) {
+    gap: 24px;
+    padding: 20px;
+  }
+
+  @media screen and (max-width: 655px) {
+    flex-direction: column;
+  }
+
+  @media screen and (max-width: 500px) {
+    padding: 16px 8px;
+    border-radius: 15px;
+  }
+
+  &__photo {
+    width: 300px;
+    height: 300px;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+
+    @media screen and (max-width: 900px) {
+      width: 272px;
+      height: 272px;
+    }
+
+    @media screen and (max-width: 655px) {
+      width: 100%;
+      height: 80vw;
+      border-radius: 15px;
+    }
+
+    @media screen and (max-width: 320px) {
+      width: 272px;
+      height: 272px;
+    }
+  }
+
+  &__info {
+    width: 100%;
+    max-width: calc(100% - 348px);
+
+    @media screen and (max-width: 1280px) {
+      max-width: calc(100% - 332px);
+    }
+
+    @media screen and (max-width: 900px) {
+      max-width: calc(100% - 296px);
+    }
+
+    @media screen and (max-width: 655px) {
+      max-width: none;
+    }
+  }
+
+  &__input {
+    max-width: 460px;
+
+    @media screen and (max-width: 900px) {
+      max-width: none;
+    }
+  }
+}
+
+.user-card-photo {
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.user-card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+
+  @media screen and (max-width: 1280px) {
+    gap: 64px;
+  }
+
+  @media screen and (max-width: 900px) {
+    gap: 48px;
+  }
+
+  &__status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 390px;
+    height: 32px;
+    border: 1px solid $main;
+    border-radius: 8px;
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 20px;
+    margin-bottom: 24px;
+  }
+
+  &__item {
+    display: flex;
+    gap: 16px;
+    width: 100%;
+    position: relative;
+
+    &:not(:last-child) {
+      &::before {
+        position: absolute;
+        content: '';
+        width: 100%;
+        bottom: -40px;
+        height: 1px;
+        background-color: $gray;
+
+        @media screen and (max-width: 1280px) {
+          bottom: -32px;
+        }
+      
+        @media screen and (max-width: 900px) {
+          bottom: -24px;
+        }
+      }
+    }
+    
+    @media screen and (max-width: 900px) {
+      justify-content: space-between;
+    }
+  }
+
+  &__text {
+    display: block;
+    font-family: 'Medium', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 16px;
+    width: 134px;
+
+    @media screen and (max-width: 500px) {
+      font-size: 10px;
+    }
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 16px;
+
+    &--active {
+      color: $main;
+      transition: 0.5s;
+      cursor: pointer;
+
+      @media (hover: hover) {
+        &:hover {
+          color: $main-light;
+        }
+      }
+    }
+
+    &--disabled {
+      color: $disable;
+      cursor: auto;
+    }
+
+    @media screen and (max-width: 500px) {
+      font-size: 14px;
+    }
+  }
+}
+
+.user-card-info-data {
+  display: flex;
+  flex-direction: column;
+
+  &__verification {
+    margin-bottom: 26px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+
+    @media screen and (max-width: 900px) {
+      justify-content: space-between;
+    }
+  }
+}
+
+.user-card-info-cards {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+
+  @media screen and (max-width: 1279px) {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    border: 1px solid transparent;
+    gap: 16px;
+    width: 390px;
+    height: 84px;
+    padding: 22px 16px;
+    background-color: $white;
+    border-radius: 20px;
+    box-shadow: 0px 4px 6px 0px rgba(0, 0, 0, 0.1);
+    transition: 0.5s;
+    cursor: pointer;
+
+    @media (hover: hover) {
+      &:hover {
+        border: 1px solid $gray;
+
+        &>.user-card-info-cards {
+          &__icon {
+            fill: $main-light;
+          }
+          
+          &__text {
+            color: $main-light;
+          }
+        }
+      }
+    }
+
+    @media screen and (max-width: 1279px) {
+      width: 100%;
+      max-width: 460px;
+    }
+
+    @media screen and (max-width: 900px) {
+      max-width: none;
+    }
+  }
+
+  &__icon {
+    width: 40px;
+    fill: $gray;
+    transition: 0.5s;
+  }
+
+  &__text {
+    font-family: 'Medium', sans-serif;
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 24px;
+    transition: 0.5s;
+    color: $text;
+  }
+}
+
+.user-card-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  &__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    border-radius: 100px;
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 16px;
+    transition: 0.5s;
+    cursor: pointer;
+
+    &:not(:first-child) {
+      margin-left: -5%;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: $main-light;
+      }
+    }
+
+    &--active {
+      background-color: $main;
+      color: $white;
+
+      @media (hover: hover) {
+        &:hover {
+          color: $white;
+        }
+      }
+    }
+  }
+}
+
+.user-card-data {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  background-color: $white;
+  padding: 40px;
+  border-radius: 20px;
+
+  @media screen and (max-width: 1280px) {
+    padding: 24px;
+  }
+
+  @media screen and (max-width: 744px) {
+    padding: 20px;
+  }
+
+  @media screen and (max-width: 500px) {
+    padding: 16px 8px;
+    border-radius: 15px;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 40px;
+    border-bottom: 1px solid $gray;
+  }
+
+  &__line {
+    width: 100%;
+    height: 1px;
+    border: none;
+    color: $gray;
+    background-color: $gray;
+  }
+}
+
+.user-card-data-header {
+  &__item {
+    display: block;
+    font-family: 'Medium', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 20px;
+    transition: 0.5s;
+    cursor: pointer;
+    position: relative;
+
+    &::before {
+      position: absolute;
+      content: '';
+      height: 1px;
+      width: 100%;
+      bottom: -1px;
+      background-color: transparent;
+      z-index: 2;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: $main-light;
+
+        &::before {
+          background-color: $main-light;
+        }
+      }
+    }
+
+    &--active {
+      color: $main;
+
+      &::before {
+        background-color: $main;
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          color: $main;
+  
+          &::before {
+            background-color: $main;
+          }
+        }
+      }
+    }
+  }
+}
+
+.user-card-data-areas {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+
+  @media screen and (max-width: 500px) {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  &__text {
+    font-family: 'Medium', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 20px;
+  }
+
+  &__list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  &__item {
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 12px;
+    padding: 10px 16px;
+    border: 1px solid $text;
+    border-radius: 8px;
+
+    &--more {
+      transition: 0.5s;
+      cursor: pointer;
+      color: $main;
+      border: 1px solid $main;
+
+      @media (hover: hover) {
+        &:hover {
+          color: $main-light;
+          border: 1px solid $main-light;
+        }
+      }
+    }
+  }
+}
+
+.user-card-data-items {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-gap: 16px;
+
+  @media screen and (max-width: 1600px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @media screen and (max-width: 1280px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media screen and (max-width: 600px) {
+    grid-template-columns: repeat(1, 1fr);
+  }
+}
+
+.user-card-data-items-item {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 16px;
+  padding: 18px 16px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 6px 0px rgba(0, 0, 0, 0.1);
+
+  &__name {
+    font-family: 'Medium', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 20px;
+
+    @media screen and (max-width: 500px) {
+      font-size: 10px;
+      line-height: 12px;
+    }
+  }
+
+  &__info {
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 24px;
+    overflow: hidden;
+
+    @media screen and (max-width: 500px) {
+      font-size: 12px;
+      line-height: 14px;
+    }
+  }
+}
+
+.user-card-referal {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  background-color: $white;
+  padding: 40px;
+  border-radius: 20px;
+
+  @media screen and (max-width: 1280px) {
+    padding: 24px;
+  }
+
+  @media screen and (max-width: 744px) {
+    padding: 20px;
+    gap: 32px;
+  }
+
+  @media screen and (max-width: 640px) {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  @media screen and (max-width: 500px) {
+    padding: 16px 8px;
+    border-radius: 15px;
+  }
+
+  &__text {
+    font-family: 'Medium', sans-serif;
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 24px;
+    text-wrap: nowrap;
+    width: max-content;
+
+    @media screen and (max-width: 1280px) {
+      font-size: 18px;
+      line-height: 20px;
+    }
+  }
+
+  &__link {
+    width: 100%;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid $gray;
+    border-radius: 20px;
+    padding: 16px;
+    font-family: 'Medium', sans-serif;
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 24px;
+    color: $main;
+
+    @media screen and (max-width: 1280px) {
+      height: 52px;
+      font-size: 16px;
+      line-height: 20px;
+    }
+
+    @media screen and (max-width: 744px) {
+      height: 44px;
+      font-size: 12px;
+      line-height: 12px;
+    }
+  }
+}
+
+.user-card-orders {
+  background-color: $white;
+  padding: 40px;
+  border-radius: 20px;
+
+  @media screen and (max-width: 1280px) {
+    padding: 24px;
+  }
+
+  @media screen and (max-width: 744px) {
+    padding: 20px;
+  }
+
+  @media screen and (max-width: 500px) {
+    padding: 16px 8px;
+  }
+
+  &__wrapper {
+    width: 100%;
+    overflow: auto;
+    border-radius: 20px;
+    box-shadow: 0px 4px 6px 0px rgba(0, 0, 0, 0.1);
+  }
+
+  &__table {
+    width: 100%;
+    min-width: max-content;
+  }
+
+  &__total {
+    margin-top: 40px;
+
+    @media screen and (max-width: 1280px) {
+      margin-top: 32px;
+    }
+
+    @media screen and (max-width: 744px) {
+      margin-top: 25px;
+    }
+  }
+}
+
+.user-card-orders-table {
+  border-collapse: collapse;
+  overflow: hidden;
+
+  &__header {
+    background-color: #EAF1D0;
+  }
+
+  &__item {
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 20px;
+    padding: 16px;
+  }
+}
+
+.user-card-orders-table-row {
+  &__item {
+    text-align: center;
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 20px;
+    padding: 16px;
+  }
+
+  &__button {
+    display: block;
+    width: max-content;
+    margin: 0 auto;
+    padding: 13px 16px;
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 14px;
+    border: 1px solid $main;
+    border-radius: 100px;
+    transition: 0.5s;
+    cursor: pointer;
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: $main-light;
+        color: $white;
+        border: 1px solid $main-light;
+      }
+    }
+  }
+
+  &:not(:last-of-type) {
+    border-bottom: 1px solid $bacground;
+  }
+}
+
+.user-card-orders-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 20px;
+  padding: 23px 40px;
+  box-shadow: 0px 4px 6px 0px rgba(0, 0, 0, 0.1);
+
+  @media screen and (max-width: 1020px) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    @media screen and (max-width: 1020px) {
+      width: 100%;
+      justify-content: space-between;
+    }
+  }
+
+  &__text {
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 20px;
+
+    @media screen and (max-width: 1020px) {
+      font-size: 14px;
+      line-height: 16px;
+    }
+  }
+
+  &__data {
+    font-family: 'Medium', sans-serif;
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 24px;
+    color: $main;
+
+    @media screen and (max-width: 1020px) {
+      font-family: 'Regular', sans-serif;
+      font-size: 14px;
+      line-height: 16px;
+    }
+  }
+}

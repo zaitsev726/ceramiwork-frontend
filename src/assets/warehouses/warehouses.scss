@@ -1,0 +1,1774 @@
+.warehouses {
+  .p-inputtext {
+    padding: 0 !important;
+  }
+
+  padding: 32px 100px;
+
+  @media screen and (max-width: 1280px) {
+    padding: 32px 40px;
+  }
+
+  @media screen and (max-width: 800px) {
+    padding: 20px 12px;
+  }
+
+  &__header {
+    max-width: 1840px;
+    margin: 10px auto 0;
+
+    @media screen and (max-width: 1280px) {
+      max-width: 1200px;
+    }
+  }
+
+  &-swiper {
+    &__slide {
+      background-color: $white;
+      border-radius: 20px;
+      padding: 8px 16px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+
+    &-slide {
+      &__text {
+        color: $main;
+      }
+
+      &__img {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+
+        @media screen and (max-width: 744px) {
+          right: -30px;
+          bottom: -10px;
+        }
+
+        &--active {
+          path {
+            stroke: $main;
+            fill: $main;
+          }
+        }
+      }
+    }
+  }
+
+  &__swiper {
+    width: 100%;
+    max-width: 1720px;
+    height: 176px;
+    margin: 52px auto 40px;
+    overflow: hidden;
+
+    @media screen and (max-width: 1279px) {
+      width: 930px;
+    }
+
+    @media screen and (max-width: 1049px) {
+      max-width: 700px;
+    }
+
+    @media screen and (max-width: 743px) {
+      width: 600px;
+    }
+
+    @media screen and (max-width: 650px) {
+      width: 450px;
+      margin: 16px auto 24px;
+    }
+
+    @media screen and (max-width: 475px) {
+      width: 100%;
+    }
+  }
+}
+
+.warehouses-header {
+  &__wrapper {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1720px;
+    margin: 0 auto;
+    gap: 33px;
+
+    @media screen and (max-width: 1279px) {
+      max-width: 930px;
+      margin: 0 auto;
+      gap: 8px;
+    }
+
+    @media screen and (max-width: 1049px) {
+      max-width: 720px;
+    }
+
+    @media screen and (max-width: 743px) {
+      width: 600px;
+    }
+
+    @media screen and (max-width: 650px) {
+      width: 450px;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    @media screen and (max-width: 475px) {
+      width: 100%;
+    }
+  }
+
+  &__orders {
+    display: block;
+    background-color: $main;
+    color: $white;
+    text-decoration: none;
+    cursor: pointer;
+    width: 100%;
+    max-width: 31.5%;
+    padding: 20px 24px;
+    border-radius: 20px;
+    position: relative;
+    transition: 0.5s;
+
+    &:hover {
+      background-color: $main-light;
+    }
+
+    @media screen and (max-width: 650px) {
+      max-width: none;
+      height: 100px;
+    }
+  }
+
+  &__edit {
+    width: 100%;
+    max-width: 1720px;
+    margin: 0 auto;
+  }
+}
+
+.warehouses-header-data {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 40px;
+  border-radius: 20px;
+  background-color: $white;
+  width: 100%;
+
+  &--disable {
+    & > * {
+      background-color: $white;
+      color: $disable;
+    }
+
+    .warehouses-header-data-total {
+      border: 1px solid $disable;
+
+      &__summ {
+        color: $disable;
+      }
+    }
+
+    .warehouses-header-info {
+      &__button {
+        border: 1px solid $disable;
+        background-color: $white;
+        color: $disable;
+        cursor: auto;
+      }
+    }
+  }
+
+  @media screen and (max-width: 1280px) {
+    padding: 24px;
+  }
+
+  @media screen and (max-width: 1049px) {
+    padding: 20px;
+  }
+
+  @media screen and (max-width: 500px) {
+    padding: 16px 8px;
+    gap: 16px;
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    @media screen and (max-width: 1049px) {
+      flex-direction: column-reverse;
+      align-items: flex-start;
+      gap: 24px;
+    }
+
+    @media screen and (max-width: 500px) {
+      gap: 16px;
+    }
+  }
+
+  &__title {
+    font-family: 'Medium', sans-serif;
+    font-weight: 500;
+    font-size: 30px;
+    line-height: 30px;
+
+    @media screen and (max-width: 744px) {
+      font-size: 20px;
+      line-height: 24px;
+    }
+  }
+}
+
+.warehouses-header-data-total {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid $main;
+  border-radius: 8px;
+  padding: 8px 15px;
+
+  @media screen and (max-width: 1049px) {
+    width: 100%;
+    justify-content: center;
+  }
+
+  @media screen and (max-width: 375px) {
+    justify-content: space-between;
+  }
+
+  &__text {
+    font-family: 'Medium';
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 14px;
+
+    @media screen and (max-width: 375px) {
+      font-size: 10px;
+    }
+  }
+
+  &__summ {
+    font-family: 'Medium';
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 14px;
+    color: $main;
+
+    @media screen and (max-width: 375px) {
+      font-size: 10px;
+    }
+  }
+}
+
+.warehouses-header-info {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  @media screen and (max-width: 1049px) {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    @media screen and (max-width: 1049px) {
+      width: 100%;
+    }
+  }
+
+  &__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+
+    @media screen and (max-width: 1049px) {
+      align-items: center;
+    }
+  }
+
+  &__icon {
+    display: none;
+
+    @media screen and (max-width: 1049px) {
+      display: block;
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+    }
+  }
+
+  &__topic {
+    font-family: 'SemiBold';
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 20px;
+
+    @media screen and (max-width: 1049px) {
+      display: none;
+    }
+  }
+
+  &__value {
+    font-family: 'Regular';
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 20px;
+
+    @media screen and (max-width: 1500px) {
+      max-width: 335px;
+    }
+
+    @media screen and (max-width: 1049px) {
+      font-size: 14px;
+      line-height: 16px;
+    }
+  }
+
+  &__button {
+    display: block;
+    background-color: $main;
+    border-radius: 100px;
+    padding: 21px 40px;
+    font-family: 'Regular';
+    font-weight: 400;
+    color: $white;
+    font-size: 16px;
+    line-height: 16px;
+    cursor: pointer;
+
+    @media screen and (max-width: 1049px) {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+  }
+}
+
+.warehouses-header-orders {
+  overflow: hidden;
+
+  &__text {
+    font-family: 'SemiBold';
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 20px;
+  }
+
+  &__img {
+    position: absolute;
+    right: -40px;
+    bottom: -30px;
+    fill: $white;
+    width: 220px;
+    height: 202px;
+
+    @media screen and (min-width: 651px) {
+      -webkit-animation: 4s ease infinite rotate;
+      animation: 4s ease infinite rotate;
+    }
+
+    @media screen and (max-width: 650px) {
+      width: 129px;
+      height: 118px;
+      right: -20px;
+    }
+  }
+}
+
+.warehouses-swiper-slide {
+  &__text {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    & > span {
+      font-family: 'SemiBold';
+      font-weight: 600;
+      font-size: 20px;
+      line-height: 20px;
+
+      &:nth-child(2) {
+        text-transform: lowercase;
+        display: block;
+        font-family: 'Regular';
+        font-weight: 400;
+        font-size: 10px;
+        line-height: 10px;
+        background-color: $main;
+        color: $white;
+        padding: 4px;
+        border-radius: 5px;
+      }
+    }
+  }
+}
+
+.warehouses-filters {
+  &__wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 1840px;
+    margin: 0 auto;
+
+    @media screen and (max-width: 1919px) {
+      max-width: 1600px;
+    }
+
+    @media screen and (max-width: 1678px) {
+      max-width: 1200px;
+    }
+
+    @media screen and (max-width: 1279px) {
+      max-width: 930px;
+    }
+
+    @media screen and (max-width: 1049px) {
+      max-width: 700px;
+    }
+
+    @media screen and (max-width: 630px) {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      justify-content: center;
+    }
+  }
+}
+
+.warehouses-header-edit {
+  padding: 40px;
+  border-radius: 20px;
+  background-color: $white;
+  width: 100%;
+
+  @media screen and (max-width: 1560px) {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  @media screen and (max-width: 1280px) {
+    gap: 32px;
+    padding: 24px;
+  }
+
+  @media screen and (max-width: 744px) {
+    padding: 20px;
+    gap: 24px;
+  }
+
+  @media screen and (max-width: 500px) {
+    gap: 16px;
+    padding: 16px 8px;
+  }
+
+  &__title {
+    font-family: 'Medium';
+    font-weight: 500;
+    font-size: 32px;
+    line-height: 40px;
+    margin-bottom: 40px;
+    width: 100%;
+
+    @media screen and (max-width: 1280px) {
+      margin-bottom: 0;
+    }
+
+    @media screen and (max-width: 744px) {
+      font-size: 20px;
+      line-height: 24px;
+      margin-bottom: 8px;
+    }
+
+    @media screen and (max-width: 500px) {
+      margin-bottom: 0;
+    }
+  }
+
+  &__wrapper {
+    display: flex;
+    flex-direction: column;
+    align-content: flex-start;
+    gap: 12px 48px;
+    flex-wrap: wrap;
+    height: 100%;
+    max-height: 320px;
+
+    @media screen and (max-width: 1560px) {
+      width: 100%;
+      align-content: space-between;
+    }
+
+    @media screen and (max-width: 1050px) {
+      gap: 12px;
+    }
+
+    @media screen and (max-width: 650px) {
+      max-height: none;
+      gap: 16px;
+    }
+  }
+
+  &__input {
+    width: 100%;
+    max-width: -webkit-max-content;
+    max-width: -moz-max-content;
+    max-width: max-content;
+
+    @media screen and (max-width: 1560px) {
+      max-width: 47.5%;
+    }
+
+    @media screen and (max-width: 744px) {
+      max-width: 48%;
+    }
+
+    @media screen and (max-width: 650px) {
+      max-width: 100%;
+    }
+  }
+
+  &__buttons {
+    margin-left: auto;
+    margin-top: -57px;
+    width: -webkit-max-content;
+    width: -moz-max-content;
+    width: max-content;
+
+    @media screen and (max-width: 1560px) {
+      margin-top: 0px;
+    }
+  }
+}
+
+.tooltip--text {
+  display: none;
+}
+
+.warehouses-header-edit-input {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  @media screen and (max-width: 650px) {
+    gap: 8px;
+  }
+
+  &__item {
+    border-radius: 10px;
+    width: 365px;
+    outline: none;
+    border: none;
+    padding: 0 5px;
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+
+    &--desabled {
+      background-color: $silver;
+    }
+
+    & > .p-inputtext {
+      padding: 0 5px;
+    }
+
+    @media screen and (max-width: 1560px) {
+      width: 100%;
+    }
+  }
+}
+
+.warehouses-header-edit-buttons {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+
+  @media screen and (max-width: 744px) {
+    gap: 24px;
+  }
+
+  @media screen and (max-width: 650px) {
+    justify-content: space-between;
+    width: 100%;
+    gap: 10px;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 196px;
+    padding: 20px 50px;
+    border-radius: 100px;
+    border: 1px solid $main;
+    background-color: $white;
+    font-family: 'Regular';
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 16px;
+    cursor: pointer;
+
+    &--active {
+      color: $white;
+      background-color: $main;
+    }
+
+    @media screen and (max-width: 650px) {
+      padding: 0;
+      width: 130px;
+      height: 42px;
+      font-size: 12px;
+    }
+
+    @media screen and (max-width: 500px) {
+      width: 125px;
+    }
+  }
+}
+
+.warehouses-filters-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  &__button {
+    width: 132px;
+    padding: 10px 20px;
+    border-radius: 100px;
+    border: 1px solid $main;
+    background-color: $white;
+    color: $text;
+    font-size: 14px;
+    line-height: 24px;
+    text-align: center;
+    cursor: pointer;
+
+    &--active {
+      background-color: $main;
+      color: $white;
+    }
+  }
+}
+
+.warehouses-filters-added {
+  &__button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 12px;
+    background-color: $white;
+    border: 1px solid $main;
+    border-radius: 100px;
+    margin-left: auto;
+    cursor: pointer;
+    color: $text;
+    font-size: 14px;
+    line-height: 24px;
+
+    @media screen and (max-width: 630px) {
+      width: 280px;
+      justify-content: center;
+      margin-left: 0;
+    }
+  }
+
+  &__icon {
+    height: 24px;
+
+    path {
+      fill: $icon;
+    }
+  }
+}
+
+.warehouses-filters-filter {
+  padding: 32px 0 40px;
+
+  @media screen and (max-width: 630px) {
+    padding-top: 16px;
+  }
+
+  &__wrapper {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex: 1 1 250px;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 1720px;
+    gap: 24px;
+
+    @media screen and (max-width: 1279px) {
+      max-width: 930px;
+      justify-content: center;
+    }
+
+    @media screen and (max-width: 1049px) {
+      flex-wrap: wrap;
+      max-width: 720px;
+    }
+  }
+
+  &__item {
+    width: 100%;
+  }
+
+  &__search {
+    width: 100%;
+  }
+}
+
+.warehouses-filters-filter-search {
+  @media screen and (min-width: 1050px) {
+    display: none;
+  }
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 10px 12px;
+  background-color: $white;
+  border: 1px solid $main;
+  border-radius: 100px;
+  cursor: pointer;
+  color: $text;
+
+  &__text {
+    font-size: 14px;
+    line-height: 24px;
+  }
+
+  &__icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  @media screen and (max-width: 743px) {
+    width: 600px;
+  }
+
+  @media screen and (max-width: 650px) {
+    width: 450px;
+  }
+
+  @media screen and (max-width: 475px) {
+    width: 100%;
+  }
+}
+
+.warehouses-filters-filter-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  @media screen and (max-width: 1049px) {
+    display: none;
+  }
+
+  &__name {
+    font-family: 'Regular';
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    color: $text;
+  }
+
+  &__dropdown {
+    font-family: 'Regular';
+    font-weight: 400;
+    padding: 18px 13px;
+    width: 100%;
+
+    & * {
+      padding: 0;
+    }
+  }
+
+  &__form {
+    position: relative;
+  }
+
+  &__search {
+    font-family: 'Regular';
+    font-weight: 400;
+    padding: 18px 37px 18px 13px;
+    line-height: 21px;
+    width: 100%;
+    position: relative;
+
+    &::-webkit-input-placeholder {
+      color: $gray;
+    }
+
+    &::-moz-placeholder {
+      color: $gray;
+    }
+
+    &:-ms-input-placeholder {
+      color: $gray;
+    }
+
+    &::-ms-input-placeholder {
+      color: $gray;
+    }
+
+    &::placeholder {
+      color: $gray;
+    }
+
+    & * {
+      padding: 0;
+    }
+  }
+
+  &__icon {
+    position: absolute;
+    z-index: 1;
+    width: 18px;
+    height: 18px;
+    top: 19px;
+    right: 16px;
+
+    svg {
+      width: 18px;
+      height: 18px;
+
+      & > path {
+        fill: $gray;
+      }
+    }
+  }
+}
+
+.warehouses-filters-filter-item-dropdown {
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+}
+
+.warehouses-filter-modal {
+  width: 100%;
+  max-width: 489px;
+  height: auto;
+  border-radius: 20px;
+
+  &__wrapper {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  &__button {
+    padding: 17px 40px;
+    border: 1px solid $main;
+    border-radius: 100px;
+    background-color: $main;
+    color: $white;
+    font-size: 16px;
+    line-height: 24px;
+    cursor: pointer;
+  }
+
+  & .p-dialog-title {
+    font-family: 'Medium';
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 24px;
+    color: $text;
+  }
+
+  & .p-dialog-header-close {
+    path {
+      fill: $icon;
+    }
+  }
+
+  & .p-dialog-header {
+    border-radius: 20px 20px 0 0;
+    background-color: $white;
+  }
+
+  & .p-dialog-content {
+    border-radius: 0 0 20px 20px;
+    background-color: $white;
+  }
+}
+
+.warehouses-filter-modal-input {
+  &__wrapper {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-bottom: 14px;
+    gap: 12px;
+    position: relative;
+  }
+
+  &__lable {
+    font-size: 16px;
+    line-height: 24px;
+    color: $text;
+  }
+
+  &__item {
+    color: $text;
+    width: 100%;
+
+    &--dropdown {
+      padding: 18px 13px;
+      font-size: 14px;
+      line-height: 20px;
+
+      & * {
+        padding: 0;
+      }
+    }
+  }
+
+  &__search {
+    font-size: 14px;
+    line-height: 20px;
+    color: $text;
+    padding: 18px 13px;
+    width: 100%;
+    margin-bottom: 40px;
+  }
+
+  &__icon {
+    position: absolute;
+    z-index: 1;
+    width: 18px;
+    height: 18px;
+    top: 19px;
+    right: 16px;
+
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
+}
+
+.warehouses-added-modal {
+  width: 100%;
+  max-width: 489px;
+  height: auto;
+  border-radius: 20px;
+
+  &__wrapper {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  &__title {
+    text-align: center;
+    font-size: 24px;
+    line-height: 39px;
+    margin: 0 0 42px;
+    padding: 0;
+  }
+
+  & .p-dialog-header {
+    display: none;
+  }
+
+  & .p-dialog-content {
+    border-radius: 20px;
+    padding: 20px;
+  }
+}
+
+.warehouses-added-modal-form {
+  &__lable {
+    display: block;
+    width: 100%;
+    position: relative;
+    margin-bottom: 8px;
+  }
+
+  &__text {
+    position: relative;
+    display: block;
+    cursor: pointer;
+    outline: none;
+    text-decoration: none;
+    font-size: 16px;
+    line-height: 24px;
+    color: $main;
+    text-align: center;
+    border-radius: 12px;
+    background-color: $white;
+    width: 100%;
+    padding: 24px;
+    border: 2px dashed $main;
+    margin: 0;
+  }
+
+  &__explanation {
+    color: $gray;
+    font-size: 14px;
+    line-height: 24px;
+    margin-bottom: 32px;
+  }
+
+  &__input {
+    &--file {
+      position: absolute;
+      z-index: -1;
+      opacity: 0;
+      display: block;
+      width: 0;
+      height: 0;
+    }
+  }
+}
+
+.warehouses-added-modal-input {
+  &__wrapper {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-bottom: 32px;
+    gap: 12px;
+  }
+
+  &__lable {
+    font-size: 16px;
+    line-height: 24px;
+    color: $text;
+  }
+
+  &__item {
+    padding: 21px 16px;
+    font-size: 16px;
+    line-height: 24px;
+    color: $text;
+
+    &--dropdown {
+      padding: 18px 13px;
+      font-size: 14px;
+      line-height: 20px;
+
+      & * {
+        padding: 0;
+      }
+    }
+  }
+}
+
+.warehouses-added-modal-form-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+
+  &__item {
+    padding: 17px 40px;
+    border: 1px solid $main;
+    border-radius: 100px;
+    background-color: $white;
+    color: $text;
+    font-size: 16px;
+    line-height: 24px;
+    cursor: pointer;
+
+    @media screen and (max-width: 425px) {
+      padding: 17px 20px;
+    }
+
+    &--active {
+      background-color: $main;
+      color: $white;
+    }
+  }
+}
+
+.warehouses-accounting {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 40px;
+  padding: 40px;
+  border-radius: 20px;
+  background-color: $white;
+  width: 100%;
+  max-width: 1720px;
+  margin: 0 auto;
+
+  @media screen and (max-width: 1279px) {
+    max-width: 930px;
+    margin: 0 auto;
+    padding: 24px;
+  }
+
+  @media screen and (max-width: 1049px) {
+    max-width: 720px;
+  }
+
+  @media screen and (max-width: 743px) {
+    width: 600px;
+    padding: 20px;
+  }
+
+  @media screen and (max-width: 650px) {
+    width: 450px;
+  }
+
+  @media screen and (max-width: 475px) {
+    width: 100%;
+    padding: 20px 8px;
+  }
+
+  &__empty {
+    background-color: inherit;
+  }
+
+  &__wrapper {
+    width: 100%;
+    overflow: auto;
+
+    &--empty {
+      font-size: 30px;
+      color: $gray;
+    }
+  }
+
+  &__table {
+    width: 100%;
+  }
+
+  &__buttons {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: 100%;
+  }
+
+  &__button {
+    width: 162px;
+    height: 56px;
+    border: 0;
+    padding: 8px 16px 8px 16px;
+    border-radius: 100px;
+    border: 1px solid $main;
+    background-color: $white;
+    color: $text;
+    cursor: pointer;
+    font-family: 'Regular';
+    font-size: 16px;
+    font-weight: 400;
+
+    &--active {
+      background-color: $main;
+      color: $white;
+    }
+
+    &:nth-child(2) {
+      margin-left: auto;
+    }
+
+    @media screen and (max-width: 475px) {
+      width: 125px;
+      height: 42px;
+      font-size: 14px;
+    }
+  }
+}
+
+.disabled {
+  cursor: not-allowed;
+  border-color: $disable;
+  color: $disable;
+  border: 1px solid $disable;
+  background-color: transparent !important;
+
+  &:hover {
+    background-color: transparent !important;
+  }
+}
+
+.warehouses-accounting-table {
+  border: 1px solid $gray;
+  border-radius: 20px;
+}
+
+.warehouses-accounting-table-header {
+  &__item {
+    border-right: 1px solid $gray;
+    width: 100%;
+    min-width: 145px;
+    height: 60px;
+    padding: 10px 19px;
+    font-family: 'SemiBold';
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 20px;
+
+    &:first-child {
+      width: 100%;
+      min-width: 150px;
+      max-width: 150px;
+    }
+
+    &:last-child {
+      border-right: none;
+      min-width: 200px;
+      max-width: 200px;
+    }
+  }
+}
+
+.warehouses-accounting-table-row {
+  &__item {
+    border-top: 1px solid $gray;
+    border-right: 1px solid $gray;
+    width: 150px;
+    height: 60px;
+    position: relative;
+
+    select {
+      width: 100%;
+      height: 100%;
+      font-size: 16px;
+      text-align: center;
+      border: none;
+    }
+
+    &--edit {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: $hover;
+
+      svg {
+        cursor: pointer;
+      }
+    }
+
+    &--error {
+      background-color: $deleted;
+
+      & > .warehouses-accounting-table-row__input {
+        background-color: $deleted;
+      }
+
+      & > select {
+        background-color: $deleted;
+      }
+
+      & > .warehouses-accounting-table-row__tooltip {
+        display: block;
+        &::after {
+          content: ' ';
+          position: absolute;
+          width: 17px;
+          height: 17px;
+          transform: rotate(-45deg);
+          top: -10px;
+          right: 10%;
+          border-radius: 0 5px 0 0;
+          border-top: 1px solid $main;
+          border-right: 1px solid $main;
+          background-color: $white;
+        }
+      }
+
+      & > .warehouses-accounting-table-row__edit {
+        display: none;
+      }
+    }
+
+    &:last-child {
+      border-right: none;
+    }
+  }
+
+  &__input {
+    width: 99%;
+    height: 99%;
+    margin: 0 auto;
+    border: none;
+    outline: none;
+    text-align: center;
+    font-family: 'Regular';
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 16px;
+    cursor: pointer;
+    background-color: $white;
+
+    &--blocked:disabled {
+      background-color: $disable;
+    }
+  }
+
+  &__tooltip {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: -15%;
+    z-index: 2;
+    width: 344px;
+    background-color: $white;
+    border: 1px solid $main;
+    padding: 12px;
+    border-radius: 15px;
+
+    @media screen and (max-width: 650px) {
+      width: 249px;
+    }
+
+    @media screen and (max-width: 400px) {
+      width: 200px;
+    }
+  }
+
+  &__close {
+    display: none;
+  }
+}
+
+.warehouses-header-edit-modal {
+  width: 95%;
+  max-width: 470px;
+  border-radius: 20px;
+  position: relative;
+
+  & > .p-dialog-header {
+    display: none;
+  }
+
+  & > .p-dialog-content {
+    padding: 32px 48px;
+    border-radius: 20px;
+
+    @media screen and (max-width: 744px) {
+      padding: 32px 16px 24px;
+    }
+  }
+
+  &__title {
+    font-family: 'Medium';
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 24px;
+    text-align: center;
+    margin-bottom: 54px;
+
+    @media screen and (max-width: 744px) {
+      max-width: 250px;
+      margin: 0 auto 32px;
+    }
+  }
+
+  &__buttons {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+  }
+
+  &__button {
+    font-family: 'Regular';
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 165px;
+    height: 58px;
+    background-color: $white;
+    border: 1px solid $main;
+    border-radius: 100px;
+    background-color: $white;
+    cursor: pointer;
+
+    @media screen and (max-width: 744px) {
+      width: 120px;
+      height: 42px;
+    }
+
+    &--active {
+      color: $white;
+      background-color: $main;
+    }
+  }
+
+  &__close {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    right: 16px;
+    top: 16px;
+    transform: rotate(45deg);
+    cursor: pointer;
+  }
+}
+
+.warehouses-list {
+  padding: 40px 100px;
+  min-height: 60vh;
+
+  @media screen and (max-width: 1340px) {
+    padding: 40px;
+
+    .p-inputtext {
+      padding: 0 !important;
+    }
+  }
+
+  @media screen and (max-width: 980px) {
+    padding: 32px 16px;
+  }
+
+  @media screen and (max-width: 500px) {
+    padding: 20px 16px;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1720px;
+    margin: 0 auto 40px;
+
+    @media screen and (max-width: 1280px) {
+      margin-bottom: 32px;
+    }
+
+    @media screen and (max-width: 500px) {
+      flex-direction: column;
+      align-items: start;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+  }
+
+  &__empty {
+    width: -webkit-max-content;
+    width: -moz-max-content;
+    width: max-content;
+    margin: 200px auto 0;
+
+    @media screen and (max-width: 500px) {
+      margin-top: 150px;
+    }
+  }
+
+  &__wrapper {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 1720px;
+    margin: 0 auto;
+    gap: 40px;
+    width: 100%;
+    max-width: 1720px;
+    margin: 0 auto;
+
+    @media screen and (max-width: 950px) {
+      gap: 20px;
+    }
+  }
+}
+
+.warehouses-list-header {
+  &__title {
+    font-family: 'Medium';
+    font-weight: 500;
+    font-size: 32px;
+    line-height: 40px;
+
+    @media screen and (max-width: 950px) {
+      font-size: 20px;
+      line-height: 24px;
+    }
+  }
+
+  &__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 40px;
+    background-color: $white;
+    border: 1px solid $main;
+    border-radius: 100px;
+    font-family: 'Regular';
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    transition: 0.5s;
+    cursor: pointer;
+
+    @media screen and (max-width: 950px) {
+      font-size: 14px;
+      line-height: 16px;
+      padding: 10px 24px;
+    }
+
+    @media screen and (max-width: 500px) {
+      width: 100%;
+    }
+
+    &:hover {
+      border: 1px solid $main-light;
+      background-color: $main-light;
+      color: $white;
+
+      & > .warehouses-list-header {
+        &__icon {
+          fill: $white;
+        }
+      }
+    }
+  }
+
+  &__icon {
+    width: 24px;
+    height: 24px;
+    fill: $icon;
+    transition: 0.5s;
+  }
+}
+
+.warehouses-list-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+
+  &__title {
+    font-family: 'Medium';
+    font-weight: 500;
+    color: $gray;
+    font-size: 30px;
+    line-height: 30px;
+
+    @media screen and (max-width: 900px) {
+      font-size: 18px;
+      line-height: 24px;
+    }
+  }
+
+  &__button {
+    font-family: 'Regular';
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    padding: 18px 40px;
+    background-color: $main;
+    border-radius: 100px;
+    color: $white;
+    transition: 0.5s;
+    cursor: pointer;
+
+    &:hover {
+      background-color: $main-light;
+    }
+
+    @media screen and (max-width: 500px) {
+      font-size: 14px;
+      line-height: 16px;
+      padding: 14px 24px;
+    }
+  }
+}
+
+.warehouses-list-item {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 40px;
+  border-radius: 20px;
+  background-color: $white;
+
+  @media screen and (max-width: 1280px) {
+    padding: 24px;
+  }
+
+  @media screen and (max-width: 950px) {
+    padding: 20px;
+  }
+
+  @media screen and (max-width: 500px) {
+    padding: 16px 8px;
+    align-items: start;
+    flex-direction: column;
+    border-radius: 15px;
+    gap: 16px;
+  }
+
+  &__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 40px;
+    text-decoration: none;
+    background-color: $main;
+    color: $white;
+    border-radius: 100px;
+    font-family: 'Regular';
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 20px;
+    transition: 0.5s;
+    cursor: pointer;
+
+    @media screen and (max-width: 500px) {
+      width: 100%;
+      font-size: 14px;
+      line-height: 16px;
+      padding: 14px 40px;
+    }
+
+    &:hover {
+      background-color: $main-light;
+    }
+  }
+}
+
+.warehouses-list-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  &__title {
+    font-family: 'Medium', sans-serif;
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 24px;
+    margin-bottom: 14px;
+
+    @media screen and (max-width: 950px) {
+      font-size: 18px;
+      line-height: 24px;
+    }
+
+    @media screen and (max-width: 500px) {
+      margin-bottom: 6px;
+    }
+  }
+
+  &__text {
+    font-family: 'Regular';
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 20px;
+
+    @media screen and (max-width: 950px) {
+      font-size: 14px;
+      line-height: 16px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    &--name {
+      font-family: 'Medium';
+      font-weight: 500;
+
+      @media screen and (max-width: 950px) {
+        display: none;
+      }
+    }
+  }
+
+  &__icon {
+    width: 24px;
+    min-width: 24px;
+    height: 24px;
+    fill: $icon;
+    display: none;
+
+    @media screen and (max-width: 950px) {
+      display: block;
+    }
+  }
+}
+
+@-webkit-keyframes rotate {
+  from {
+    right: -40px;
+    bottom: -30px;
+    transform: rotate(0deg);
+  }
+
+  25% {
+    right: -40px;
+    bottom: 20px;
+    transform: rotate(0deg);
+  }
+
+  50% {
+    transform: rotate(360deg);
+  }
+
+  75% {
+    right: -40px;
+    bottom: -30px;
+    transform: rotate(360deg);
+  }
+
+  to {
+    right: -40px;
+    bottom: -30px;
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rotate {
+  from {
+    right: -40px;
+    bottom: -30px;
+    transform: rotate(0deg);
+  }
+
+  25% {
+    right: -40px;
+    bottom: 20px;
+    transform: rotate(0deg);
+  }
+
+  50% {
+    transform: rotate(360deg);
+  }
+
+  75% {
+    right: -40px;
+    bottom: -30px;
+    transform: rotate(360deg);
+  }
+
+  to {
+    right: -40px;
+    bottom: -30px;
+    transform: rotate(360deg);
+  }
+}

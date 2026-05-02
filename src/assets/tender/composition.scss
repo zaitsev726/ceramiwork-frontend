@@ -1,0 +1,309 @@
+.tender-composition {
+  &__wrapper {
+    background-color: $white;
+    border-radius: 20px;
+    width: 100%;
+    box-shadow: 0px 4px 6px 0px rgba(0, 0, 0, 0.1);
+  }
+  
+  &__table {
+    width: 100%;
+    table-layout: fixed;
+  }
+
+  &__buttons {
+    margin-top: 40px;
+
+    @media screen and (max-width: 1280px) {
+      margin-top: 32px;
+    }
+  
+    @media screen and (max-width: 500px) {
+      margin-top: 24px;
+    }
+  }
+}
+
+.tender-composition-header {
+  padding: 27px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+
+  &__text {
+    font-family: 'Medium', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 20px;
+
+    @media screen and (max-width: 500px) {
+      font-size: 14px;
+    }
+  }
+
+  &__arrow {
+    display: block;
+    width: 10px;
+    transition: 0.5s;
+
+    &>path {
+      fill: $icon;
+    }
+
+    &--open {
+      transform: rotate(180deg);
+    }
+  }
+}
+
+.tender-composition-body {
+  padding: 24px 40px;
+  overflow: auto;
+
+  @media screen and (max-width: 1280px) {
+    padding: 16px 24px;
+  }
+
+  @media screen and (max-width: 744px) {
+    padding: 10px 20px;
+  }
+
+  @media screen and (max-width: 500px) {
+    padding: 10px 8px;
+  }
+}
+
+
+.tender-composition-table {
+  border: 1px solid $gray;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.tender-composition-table-header {
+  &__item {
+    border-right: 1px solid $gray;
+    height: 60px;
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 12px;
+
+    @media screen and (max-width: 740px) {
+      width: 118px;
+    }
+
+    &:first-child {
+      width: 70px;
+    }
+
+    &:nth-child(2) {
+      width: 45%;
+
+      @media screen and (max-width: 1280px) {
+        width: 43%;
+      }
+
+      @media screen and (max-width: 825px) {
+        width: 38%;
+      }
+
+      @media screen and (max-width: 740px) {
+        width: 250px;
+      }
+    }
+
+    &:last-child {
+      border-right: none;
+    }
+  }
+}
+
+.tender-composition-table-row {
+  &__item {
+    border-top: 1px solid $gray;
+    border-right: 1px solid $gray;
+    height: 60px;
+    position: relative;
+
+    select {
+      width: 100%;
+      height: 100%;
+      font-size: 16px;
+      text-align: center;
+      border: none;
+    }
+
+    &--edit {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: $hover;
+
+      svg {
+        cursor: pointer;
+      }
+    }
+
+    &--error {
+      background-color: $deleted;
+
+      & > .tender-composition-table-row__input {
+        background-color: $deleted;
+      }
+
+      & > select {
+        background-color: $deleted;
+      }
+
+      & > .tender-composition-table-row__tooltip {
+        display: block;
+        &::after {
+          content: ' ';
+          position: absolute;
+          width: 17px;
+          height: 17px;
+          transform: rotate(-45deg);
+          top: -10px;
+          right: 10%;
+          border-radius: 0 5px 0 0;
+          border-top: 1px solid $main;
+          border-right: 1px solid $main;
+          background-color: $white;
+        }
+      }
+
+      & > .tender-composition-table-row__edit {
+        display: none;
+      }
+    }
+
+
+    &:last-child {
+      border-right: none;
+    }
+
+    &:nth-child(2) {
+      .tender-composition-table-row {
+        &__input {
+          text-align: left;
+          padding: 0 8px;
+        }
+      }
+    }
+  }
+
+  &__input {
+    width: 99%;
+    height: 99%;
+    margin: 0 auto;
+    border: none;
+    outline: none;
+    text-align: center;
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 16px;
+    cursor: pointer;
+    background-color: $white;
+
+    &--blocked:disabled {
+      background-color: $disable;
+    }
+  }
+
+  &__icon {
+    display: block;
+    height: 21px;
+    width: 16px;
+    margin: 0 auto;
+    cursor: pointer;
+
+    &>path {
+      fill: $icon;
+    }
+  }
+
+  &__tooltip {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: -15%;
+    z-index: 2;
+    width: 344px;
+    background-color: $white;
+    border: 1px solid $main;
+    padding: 12px;
+    border-radius: 15px;
+
+    @media screen and (max-width: 650px) {
+      width: 249px;
+    }
+
+    @media screen and (max-width: 400px) {
+      width: 200px;
+    }
+  }
+
+  &__close {
+    display: none;
+  }
+}
+
+
+.tender-composition-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 40px;
+
+  @media screen and (max-width: 500px) {
+    justify-content: center;
+    gap: 11px;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: max-content;
+    min-width: 200px;
+    padding: 18px 40px;
+    border: 1px solid $main;
+    border-radius: 100px;
+    background-color: $white;
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 20px;
+    transition: 0.5s;
+    cursor: pointer;
+
+    &--mini {
+      width: 185px;
+      min-width: auto;
+    }
+
+    @media screen and (max-width: 500px) {
+      font-size: 14px;
+      line-height: 16px;
+      width: 100%;
+      min-width: auto;
+      padding: 12px;
+    }
+
+    &--active {
+      background-color: $main;
+      color: $white
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        border: 1px solid $main-light;
+        background-color: $main-light;
+        color: $white;
+      }
+    }
+  }
+}

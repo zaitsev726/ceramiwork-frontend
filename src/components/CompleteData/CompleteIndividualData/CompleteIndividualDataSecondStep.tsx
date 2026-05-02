@@ -1,0 +1,73 @@
+import staticData from 'common/static.json';
+import InputTest from 'components/common/InputTest';
+import { validations } from '../validations';
+import {Input} from "../../common/Input/input";
+
+const text = staticData.profile;
+const placeholder = staticData.profile.placeholders;
+
+const CompleteIndividualDataSecondStep: React.FC = () => {
+  return (
+    <div className='referral-form__wrapper'>
+      <span className='referral-form__text'>{text.bankDetails}</span>
+      <Input
+          name='bankName'
+          validations={validations.bankName}
+          classNameInput='input-item'
+          classNameValid='input-wrapper--valid'
+          classNameError='input-wrapper--error'
+          classNameLabel='input-wrapper'
+          placeholder={placeholder.bankName}
+          label={text.bankName}
+      />
+      <div className='referral-form__block'>
+        <Input
+            name='bankInn'
+            validations={validations.mask}
+            mask='9999999999'
+            classNameInput='input-item'
+            classNameValid='input-wrapper--valid'
+            classNameError='input-wrapper--error'
+            classNameLabel='input-wrapper'
+            placeholder={placeholder.inn}
+            label={text.inn}
+        />
+        <Input
+            name='bic'
+            mask='999999999'
+            validations={validations.mask}
+            classNameInput='input-item'
+            classNameValid='input-wrapper--valid'
+            classNameError='input-wrapper--error'
+            classNameLabel='input-wrapper'
+            placeholder={placeholder.bic}
+            label={text.bic}
+        />
+      </div>
+      <Input
+          name='bankAccount'
+          mask='99999999999999999999'
+          validations={validations.mask}
+          classNameInput='input-item'
+          classNameValid='input-wrapper--valid'
+          classNameError='input-wrapper--error'
+          classNameLabel='input-wrapper'
+          placeholder={placeholder.bankAccount}
+          label={text.bankAccount}
+      />
+      <Input
+          name='correspondentAccount'
+          mask='30101999999999999999'
+          validations={validations.mask}
+          classNameInput='input-item'
+          classNameValid='input-wrapper--valid'
+          classNameError='input-wrapper--error'
+          classNameLabel='input-wrapper'
+          placeholder={placeholder.correspondentAccount}
+          label={text.correspondentAccount}
+      />
+    </div>
+  );
+};
+
+export default CompleteIndividualDataSecondStep;

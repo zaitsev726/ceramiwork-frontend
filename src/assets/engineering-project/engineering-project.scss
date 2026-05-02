@@ -1,0 +1,810 @@
+.engineering-project {
+  padding: 40px;
+
+  @media screen and (max-width: 744px) {
+    padding: 20px 16px;
+  }
+
+  &__wrapper {
+    width: 100%;
+    max-width: 1840px;
+    margin: 0 auto;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    @media screen and (max-width: 500px) {
+      flex-direction: column;
+      align-items: start;
+      gap: 20px;
+    }
+  }
+
+  &__main {
+    display: grid;
+    align-items: start;
+    grid-template-columns: minmax(670px, 1166px) minmax(514px, 650px);
+    grid-template-rows: 1fr;
+    grid-column-gap: 24px;
+    grid-row-gap: 24px;
+    width: 100%;
+    margin: 40px 0;
+
+    @media screen and (max-width: 1280px) {
+      grid-template-columns: minmax(382px, 670px) minmax(320px, 514px);
+      gap: 16px;
+    }
+
+    @media screen and (max-width: 930px) {
+      gap: 10px;
+    }
+
+    @media screen and (max-width: 744px) {
+      display: flex;
+      flex-direction: column;
+    }
+  }
+}
+
+.engineering-project-main {
+  &__info {
+    grid-area: 1 / 1 / 2 / 2;
+    position: sticky;
+    top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    @media screen and (max-width: 930px) {
+      gap: 0;
+    }
+
+    @media screen and (max-width: 743px) {
+      position: relative;
+      width: 100%;
+      top: 0;
+    }
+  }
+
+  &__img {
+    width: 100%;
+    height: 700px;
+
+    @media screen and (max-width: 1280px) {
+      height: 554px;
+    }
+
+    @media screen and (max-width: 930px) {
+      height: 391px;
+    }
+
+    @media screen and (max-width: 743px) {
+      height: 320px;
+    }
+  }
+
+  &__description {
+    height: min-content;
+  }
+
+  &__options {
+    position: sticky;
+    top: 20px;
+  }
+}
+
+.engineering-project-img {
+  position: relative;
+  border-radius: 20px;
+  background-color: $white;
+
+  &--empty {
+    border: 2px dashed $main;
+    border-radius: 20px;
+  }
+
+  &__status {
+    position: absolute;
+    z-index: 2;
+    padding: 12px 8px;
+    border-radius: 8px;
+    background-color: $white;
+    top: 16px;
+    left: 16px;
+  }
+
+  &__item {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+    border-radius: 20px;
+
+    @media screen and (max-width: 500px) {
+      border-radius: 15px;
+    }
+
+    &--empty {
+      width: 350px;
+      height: 350px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+
+      @media screen and (max-width: 1280px) {
+        width: 218px;
+        height: 218px;
+      }
+
+      @media screen and (max-width: 930px) {
+        width: 190px;
+        height: 190px;
+      }
+    }
+  }
+
+  &__toggle {
+    width: 300px;
+    height: 46px;
+
+    @media screen and (max-width: 500px) {
+      width: 100%;
+    }
+  }
+}
+
+.engineering-project-img-floors {
+  position: absolute;
+  z-index: 2;
+  right: 16px;
+  top: 16px;
+  padding: 16px 10px;
+  border: 1px solid $main;
+  border-radius: 10px;
+  background-color: rgba($color: $white, $alpha: 0.7);
+
+  @media screen and (max-width: 500px) {
+    display: none;
+  }
+
+  &--mobile {
+    display: none;
+    position: static;
+
+    @media screen and (max-width: 500px) {
+      display: block;
+      padding: 11px;
+      border-radius: 100px;
+    }
+  }
+
+  &__wrapper {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 10px;
+
+    @media screen and (max-width: 500px) {
+      flex-direction: row;
+      width: 100%;
+      justify-content: center;
+      gap: 20px;
+    }
+  }
+
+  &__title {
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 24px;
+  }
+
+  &__line {
+    width: 40px;
+    height: 0.5px;
+
+    @media screen and (max-width: 500px) {
+      display: none;
+    }
+  }
+
+  &__items {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+
+    @media screen and (max-width: 500px) {
+      flex-direction: row;
+    }
+  }
+
+  &__item {
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 15px;
+    color: $main;
+    transition: 0.5s;
+    cursor: pointer;
+
+    @media (hover: hover) {
+      &:hover {
+        color: $main-light;
+        background-color: $hover;
+      }
+    }
+
+    &--active {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: $main;
+      color: $white;
+      border-radius: 5px;
+      width: 30px;
+      height: 30px;
+
+      @media (hover: hover) {
+        &:hover {
+          background-color: $main;
+          color: $white;
+        }
+      }
+    }
+  }
+}
+
+.engineering-project-img-toggle {
+  position: absolute;
+  z-index: 2;
+  bottom: 16px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid $main;
+  border-radius: 100px;
+  background-color: $white;
+
+  @media screen and (max-width: 930px) {
+    display: none;
+  }
+
+  &--mobile {
+    display: none;
+
+    @media screen and (max-width: 930px) {
+      display: flex;
+      position: static;
+      margin: 10px auto 16px;
+    }
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    border-radius: 100px;
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 16px;
+    transition: 0.5s;
+    cursor: pointer;
+
+    &:not(:first-child) {
+      margin-left: -6%;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: $main-light;
+      }
+    }
+
+    &--active {
+      background-color: $main;
+      color: $white;
+
+      @media (hover: hover) {
+        &:hover {
+          color: $white;
+        }
+      }
+    }
+  }
+}
+
+.engineering-project-description {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  background-color: $white;
+  border-radius: 20px;
+  padding: 40px;
+
+  @media screen and (max-width: 1280px) {
+    padding: 24px;
+  }
+
+  @media screen and (max-width: 900px) {
+    padding: 20px;
+  }
+
+  @media screen and (max-width: 500px) {
+    display: none;
+  }
+
+  &__title {
+    font-family: 'Medium', sans-serif;
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 24px;
+
+    @media screen and (max-width: 900px) {
+      font-size: 18px;
+    }
+  }
+
+  &__text {
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 20px;
+    height: max-content;
+    max-height: 100px;
+    overflow: hidden;
+
+    @media screen and (max-width: 900px) {
+      font-size: 14px;
+      line-height: 16px;
+    }
+
+    &--empty {
+      color: $gray;
+    }
+
+    &--more {
+      max-height: none;
+    }
+  }
+
+  &__more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: $main;
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 20px;
+    transition: 0.5s;
+    cursor: pointer;
+
+    &--active {
+      .engineering-project-description {
+        &__icon {
+          transform: rotate(180deg);
+        }
+      }
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: $main-light;
+
+        .engineering-project-description {
+          &__icon {
+            fill: $main-light;
+          }
+        }
+      }
+    }
+  }
+
+  &__icon {
+    width: 12px;
+    fill: $main;
+    transition: 0.5s;
+  }
+}
+
+.engineering-project-options {
+  grid-area: 1 / 2 / 2 / 3;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  background-color: $white;
+  border-radius: 20px;
+  padding: 40px;
+
+  @media screen and (max-width: 1280px) {
+    padding: 24px;
+  }
+
+  @media screen and (max-width: 744px) {
+    padding: 20px;
+  }
+
+  @media screen and (max-width: 500px) {
+    padding: 16px 8px;
+  }
+
+  &__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 58px;
+    border-radius: 100px;
+    border: 1px solid $main;
+    background-color: $main;
+    color: $white;
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 16px;
+    transition: 0.5s;
+    cursor: pointer;
+
+    @media (hover: hover) {
+      &:hover {
+        border: 1px solid $main-light;
+        background-color: $main-light;
+      }
+    }
+
+    &--disable {
+      border: 1px solid $disable;
+      background-color: $white;
+      color: $disable;
+      cursor: default;
+
+      @media (hover: hover) {
+        &:hover {
+          border: 1px solid $disable;
+          background-color: $white;
+          color: $disable;
+        }
+      }
+    }
+  }
+}
+
+.engineering-project-options-header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+
+  &__description {
+    position: absolute;
+    width: 30px;
+    fill: $gray;
+    top: 0;
+    right: 0;
+    display: none;
+
+    @media screen and (max-width: 500px) {
+      display: block;
+    }
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+
+    &--head {
+      @media screen and (max-width: 900px) {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+    }
+  }
+
+  &__title {
+    font-family: 'Medium', sans-serif;
+    font-weight: 500;
+    font-size: 32px;
+    line-height: 40px;
+    margin-bottom: 6px;
+
+    @media screen and (max-width: 900px) {
+      margin-bottom: 0;
+      font-size: 20px;
+      line-height: 24px;
+    }
+  }
+
+  &__price {
+    font-family: 'Medium', sans-serif;
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 24px;
+    margin-bottom: 6px;
+
+    @media screen and (max-width: 900px) {
+      margin-bottom: 0;
+      font-size: 18px;
+      line-height: 24px;
+    }
+
+    &--empty {
+      color: $gray;
+    }
+  }
+
+  &__text {
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 20px;
+    color: $gray;
+
+    @media screen and (max-width: 900px) {
+      font-size: 14px;
+      line-height: 16px;
+    }
+  }
+}
+
+.engineering-project-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  &__title {
+    font-family: 'Medium', sans-serif;
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 24px;
+    margin-bottom: 16px;
+
+    @media screen and (max-width: 900px) {
+      font-size: 18px;
+      line-height: 24px;
+      margin-bottom: 0;
+    }
+  }
+
+  &__item {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    &--empty {
+      flex-direction: column;
+      gap: 0;
+    }
+  }
+
+  &__name {
+    display: block;
+    width: 100%;
+    font-family: 'Medium', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 20px;
+    margin-bottom: 8px;
+
+    @media screen and (max-width: 900px) {
+      font-size: 14px;
+      line-height: 16px;
+    }
+  }
+
+  &__text {
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 20px;
+    color: $gray;
+
+    @media screen and (max-width: 900px) {
+      font-size: 14px;
+      line-height: 16px;
+    }
+  }
+
+  &__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: max-content;
+    padding: 12px 24px;
+    border-radius: 100px;
+    border: 1px solid $main;
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 16px;
+    transition: 0.5s;
+    cursor: pointer;
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: $main-light;
+        border: 1px solid $main-light;
+        color: $white;
+      }
+    }
+
+    &--active {
+      background-color: $main;
+      color: $white;
+
+      @media (hover: hover) {
+        &:hover {
+          background-color: $main-light;
+          border: 1px solid $main-light;
+        }
+      }
+    }
+
+    &--disable {
+      background-color: $white;
+      border: 1px solid $disable;
+      color: $disable;
+      cursor: default;
+
+      @media (hover: hover) {
+        &:hover {
+          background-color: $white;
+          border: 1px solid $disable;
+          color: $disable;
+        }
+      }
+    }
+  }
+}
+
+.engineering-project-options-description {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  &__title {
+    font-family: 'Medium', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 20px;
+    margin-bottom: 8px;
+  }
+
+  &__item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  &__text {
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 20px;
+    color: $gray;
+
+    &--value {
+      color: $text;
+    }
+  }
+}
+
+.engineering-project-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  @media screen and (max-width: 743px) {
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+  }
+
+  &--del {
+    justify-content: space-between;
+  }
+
+  &__wrapper {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+
+    @media screen and (max-width: 743px) {
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+    }
+  }
+
+  &__moder {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+
+    @media screen and (max-width: 743px) {
+      width: 100%;
+    }
+  }
+
+  &__info {
+    margin-right: -16px;
+    width: 30px;
+    fill: $gray;
+    cursor: pointer;
+
+    @media (hover: hover) {
+      &:hover {
+        fill: $main;
+      }
+    }
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 200px;
+    height: 58px;
+    border-radius: 100px;
+    border: 1px solid $main;
+    background-color: $white;
+    font-family: 'Regular', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    transition: 0.5s;
+    cursor: pointer;
+
+    @media (hover: hover) {
+      &:hover {
+        border: 1px solid $main-light;
+        background-color: $main-light;
+        color: $white;
+      }
+    }
+
+    @media screen and (max-width: 743px) {
+      width: 100%;
+    }
+
+    &--active {
+      border: 1px solid $main;
+      background-color: $main;
+      color: $white;
+    }
+
+    &--disable {
+      border: 1px solid $disable;
+      color: $disable;
+      cursor: default;
+
+      @media (hover: hover) {
+        &:hover {
+          border: 1px solid $disable;
+          background-color: $white;
+          color: $disable;
+        }
+      }
+    }
+  }
+}

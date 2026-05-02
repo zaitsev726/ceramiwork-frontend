@@ -1,0 +1,261 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* shadcn theme variables for ИнвестПро application */
+:root{
+    /* Brand */
+    --lime-500: #89A51E; /* primary accent */
+
+    /* Core colors */
+    --background: #F5F6F7;       /* page background (light gray) */
+    --foreground: #22252A;       /* main text (dark) */
+    --card: #FFFFFF;             /* card background */
+    --card-foreground: #22252A;  /* card text */
+    --popover: #FFFFFF;
+    --popover-foreground: #22252A;
+
+    /* Primary / accent */
+    --primary: var(--lime-500);
+    --primary-foreground: #FFFFFF;
+    --secondary: #F0F4F7;
+    --secondary-foreground: #2E2E2E;
+    --muted: #E7EAEC;
+    --muted-foreground: #8A8F95;
+    --accent: #F9FBF7;
+    --accent-foreground: var(--lime-500);
+
+    /* Danger */
+    --destructive: #E24B4B;
+    --destructive-foreground: #FFFFFF;
+
+    /* Extended Status Colors */
+    --warning: 38 92% 50%; /* #F59E0B - Amber 500 */
+    --warning-foreground: 48 96% 89%; /* #FEF3C7 - Amber 100 */
+    --info: 217 91% 60%; /* #3B82F6 - Blue 500 */
+    --info-foreground: 214 100% 97%; /* #DBEAFE - Blue 100 */
+    --success: 142 76% 36%; /* #16A34A - Green 600 */
+    --success-foreground: 138 76% 97%; /* #DCFCE7 - Green 100 */
+
+    /* UI tokens */
+    --border: rgba(34,37,42,0.06);
+    --input: oklch(0.922 0 0);
+    --ring: rgba(137,165,30,0.22);
+
+    /* Charts (subtle palette tuned to brand) */
+    --chart-1: #89A51E;
+    --chart-2: #6F8F12;
+    --chart-3: #4C6A0D;
+    --chart-4: #C7E08A;
+    --chart-5: #DFF3C1;
+
+    /* Radius */
+    --radius: 0.875rem; /* 14px */
+
+    /* Sidebar specifics */
+    --sidebar: #FFFFFF;
+    --sidebar-foreground: #22252A;
+    --sidebar-primary: var(--lime-500);
+    --sidebar-primary-foreground: #FFFFFF;
+    --sidebar-accent: #F0F4F7;
+    --sidebar-accent-foreground: var(--lime-500);
+    --sidebar-border: rgba(34,37,42,0.06);
+    --sidebar-ring: rgba(137,165,30,0.18);
+}
+
+/* Dark theme variant */
+.dark{
+    --lime-500: #9CCF33;
+
+    --background: #0F1720; /* deep charcoal */
+    --foreground: #F6F7F8;
+    --card: #111318;
+    --card-foreground: #F6F7F8;
+    --popover: #111318;
+    --popover-foreground: #F6F7F8;
+
+    --primary: var(--lime-500);
+    --primary-foreground: #0F1720;
+    --secondary: #0B1220;
+    --secondary-foreground: #E6E9EA;
+    --muted: #0D1620;
+    --muted-foreground: #9AA0A6;
+    --accent: #101418;
+    --accent-foreground: var(--lime-500);
+
+    --destructive: #FF6B6B;
+    --destructive-foreground: #1A1A1A;
+
+    /* Extended Status Colors */
+    --warning: 38 92% 50%; /* #F59E0B - Amber 500 */
+    --warning-foreground: 48 96% 89%; /* #FEF3C7 - Amber 100 */
+    --info: 217 91% 60%; /* #3B82F6 - Blue 500 */
+    --info-foreground: 214 100% 97%; /* #DBEAFE - Blue 100 */
+    --success: 142 71% 45%; /* #22C55E - Green 500 */
+    --success-foreground: 138 76% 97%; /* #DCFCE7 - Green 100 */
+
+    --border: rgba(255,255,255,0.06);
+    --input: #0F1720;
+    --ring: rgba(156,207,51,0.18);
+
+    --chart-1: #9CCF33;
+    --chart-2: #8BB32C;
+    --chart-3: #6F8F12;
+    --chart-4: #B7E57A;
+    --chart-5: #E7F6CE;
+
+    --radius: 0.875rem;
+
+    --sidebar: #0B0F12;
+    --sidebar-foreground: #F6F7F8;
+    --sidebar-primary: var(--lime-500);
+    --sidebar-primary-foreground: #0F1720;
+    --sidebar-accent: #0F1720;
+    --sidebar-accent-foreground: var(--lime-500);
+    --sidebar-border: rgba(255,255,255,0.06);
+    --sidebar-ring: rgba(156,207,51,0.12);
+}
+
+/* Inline mapping for shadcn components (keeps naming consistent with example) */
+@theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+    --radius-sm: calc(var(--radius) - 4px);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) + 4px);
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* Base layer styles for Tailwind / shadcn integration */
+@layer base {
+    :root, .dark {
+        --tw-ring-color: var(--color-ring);
+    }
+
+    html, body {
+        background-color: var(--color-background);
+        color: var(--color-foreground);
+    }
+
+    /* default border & input colors */
+    * {
+        --tw-border-opacity: 1;
+        border-color: var(--color-border);
+        outline-color: var(--color-ring);
+    }
+
+    /* utility: primary button example to align with theme */
+    .btn-primary {
+        background-color: var(--color-primary);
+        color: var(--color-primary-foreground);
+        border-radius: var(--radius);
+        padding: 0.625rem 1rem;
+    }
+}
+
+/* Sonner Toast Overrides - Premium Design with System Theme */
+[data-sonner-toast] {
+    background-color: var(--card) !important;
+    border-color: var(--border) !important;
+    color: var(--foreground) !important;
+}
+
+[data-sonner-toast][data-type="success"] {
+    border-left: 4px solid var(--primary) !important;
+    background: linear-gradient(to right, var(--primary) / 0.05, var(--card)) !important;
+}
+
+[data-sonner-toast][data-type="success"] [data-icon] {
+    color: var(--primary) !important;
+}
+
+[data-sonner-toast][data-type="error"] {
+    border-left: 4px solid var(--destructive) !important;
+    background: linear-gradient(to right, var(--destructive) / 0.05, var(--card)) !important;
+}
+
+[data-sonner-toast][data-type="error"] [data-icon] {
+    color: var(--destructive) !important;
+}
+
+[data-sonner-toast][data-type="warning"] {
+    border-left: 4px solid var(--warning) !important;
+    background: linear-gradient(to right, var(--warning) / 0.05, var(--card)) !important;
+}
+
+[data-sonner-toast][data-type="warning"] [data-icon] {
+    color: var(--warning) !important;
+}
+
+[data-sonner-toast][data-type="info"] {
+    border-left: 4px solid var(--info) !important;
+    background: linear-gradient(to right, var(--info) / 0.05, var(--card)) !important;
+}
+
+[data-sonner-toast][data-type="info"] [data-icon] {
+    color: var(--info) !important;
+}
+
+[data-sonner-toast] [data-title] {
+    color: var(--foreground) !important;
+    font-weight: 600;
+}
+
+[data-sonner-toast] [data-description] {
+    color: var(--muted-foreground) !important;
+}
+
+[data-sonner-toast] [data-button] {
+    background-color: var(--primary) !important;
+    color: var(--primary-foreground) !important;
+}
+
+[data-sonner-toast] [data-button]:hover {
+    background-color: var(--primary) / 0.9 !important;
+}
+
+[data-sonner-toast] [data-cancel-button] {
+    background-color: var(--muted) !important;
+    color: var(--muted-foreground) !important;
+}
+
+[data-sonner-toast] [data-close-button] {
+    background-color: var(--card) !important;
+    border-color: var(--border) !important;
+    color: var(--muted-foreground) !important;
+}
+
+[data-sonner-toast] [data-close-button]:hover {
+    background-color: var(--muted) !important;
+}
